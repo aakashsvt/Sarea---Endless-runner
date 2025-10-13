@@ -1,0 +1,63 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Build outputs
+dist/
+build/
+out/
+.cache/
+.temp/
+.tmp/
+.next/
+vite-dist/
+.esbuild/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+
+# Coverage / Tests
+coverage/
+*.lcov
+
+# Three.js assets
+*.glb
+*.gltf
+*.obj
+*.fbx
+*.blend
+*.mtl
+*.hdr
+*.exr
+*.png
+*.jpg
+*.jpeg
+*.tga
+*.psd
+*.xcf
+*.bak
+
+# Cache / Temp
+*.tmp
+*.bak
+*.old

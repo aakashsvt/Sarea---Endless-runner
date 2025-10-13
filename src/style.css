@@ -1,0 +1,187 @@
+* {
+    margin: 0px;
+    padding: 0px;
+}
+
+html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+.webgl {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    outline: none;
+    touch-action: none;
+}
+
+.health-bar {
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(200px, 40vw, 400px);
+    height: clamp(20px, 3.5vw, 28px);
+    border-radius: 6px;
+    z-index: 100;
+}
+
+.charge-text {
+    position: absolute;
+    color: rgb(7, 7, 7);
+    font-family: Arial, sans-serif;
+    font-size: clamp(10px, 2vw, 14px);
+    font-weight: bold;
+    transform: translateX(-50%);
+    text-align: center;
+    background-color: white;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+.current-charge-text {
+    top: -25px;
+    left: calc(var(--current-charge-percent) / 2);
+}
+
+.current-max-text {
+    top: 30px;
+    left: calc(((var(--current-max-percent) - var(--current-charge-percent)) / 2) + var(--current-charge-percent));
+}
+
+.charge-value {
+    position: absolute;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: clamp(10px, 2vw, 14px);
+    font-weight: bold;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+    z-index: 10;
+}
+
+.current-charge-value {
+    left: calc(var(--current-charge-percent) / 2);
+}
+
+.max-charge-value {
+    left: calc(((var(--current-max-percent) - var(--current-charge-percent)) / 2) + var(--current-charge-percent));
+}
+
+.charge-layer {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    height: 100%;
+    width: 100%;
+    border-radius: 6px;
+}
+
+.max-capacity-layer {
+    background-color: rgb(0, 0, 0);
+    z-index: 1;
+}
+
+.current-max-layer {
+    background-color: rgb(56, 58, 189);
+    width: 0%;
+    z-index: 2;
+    transition: width 0.4s;
+}
+
+.current-charge-layer {
+    background-color: rgb(238, 116, 46);
+    width: 0%;
+    z-index: 3;
+    transition: width 0.4s;
+}
+
+#boostTimerContainer {
+    position: absolute;
+    top: 4%;
+    left: 1%;
+    display: none;
+    width: clamp(40px, 10vw, 80px);
+    height: auto;
+}
+
+.boost-timer-svg {
+    width: 100%;
+    height: auto;
+}
+
+circle {
+    fill: none;
+    stroke-width: 12;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+.bg-ring {
+    stroke: black;
+}
+
+.progress-ring {
+    stroke: white;
+    stroke-linecap: round;
+    stroke-dasharray: 314.16;
+    stroke-dashoffset: 314.16;
+    transition: stroke-dashoffset 0.05s linear;
+}
+
+.inner-circle {
+    fill: rgb(17, 17, 17);
+    stroke: none;
+}
+
+#coinCounterContainer {
+    position: absolute;
+    top: 3%;
+    right: 2%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    font-family: sans-serif;
+    padding: clamp(4px, 0.4vw, 10px) clamp(8px, 1.2vw, 12px);
+}
+
+.coin-count {
+    font-size: clamp(20px, 3.5vw, 30px);
+    font-weight: 700;
+    color: white;
+    margin-right: 6px;
+}
+
+.coin-icon {
+    width: clamp(20px, 3.7vw, 29px);
+    object-fit: contain;
+}
+
+#startCountdownContainer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.countdown-text {
+    font-size: clamp(48px, 8vw, 120px);
+    font-weight: 900;
+    color: white;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    opacity: 0;
+    transform: scale(0.5);
+}
