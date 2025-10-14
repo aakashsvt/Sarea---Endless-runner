@@ -40,22 +40,7 @@ logs/
 coverage/
 *.lcov
 
-# Three.js assets
-*.glb
-*.gltf
-*.obj
-*.fbx
-*.blend
-*.mtl
-*.hdr
-*.exr
-*.png
-*.jpg
-*.jpeg
-*.tga
-*.psd
-*.xcf
-*.bak
+
 
 # Cache / Temp
 *.tmp
