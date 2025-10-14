@@ -40,8 +40,6 @@ logs/
 coverage/
 *.lcov
 
-
-
 # Cache / Temp
 *.tmp
 *.bak
