@@ -1,5 +1,5 @@
 import Experience from "../Experience"
-import GameConfig from "../Configs/GameConfig"
+import GameConfig from "../../../static/Configs/GameConfig"
 
 export default class ChargingBar {
     constructor() {

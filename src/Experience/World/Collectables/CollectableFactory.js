@@ -1,7 +1,7 @@
 import Coin from './Coin.js'
 import FastCharger from './FastCharger.js'
 import SlowCharger from './SlowCharger.js'
-import SoftwareUpdate from './SoftwareBoost.js'
+import SoftwareBoost from './SoftwareBoost.js'
 
 export default class CollectableFactory {
     constructor() {
@@ -9,7 +9,7 @@ export default class CollectableFactory {
             coin: (position) => new Coin(position),
             slowCharger: (position) => new SlowCharger(position),
             fastCharger: (position) => new FastCharger(position),
-            softwareUpdate: (position) => new SoftwareUpdate(position),
+            softwareBoost: (position) => new SoftwareBoost(position),
         }
     }
 

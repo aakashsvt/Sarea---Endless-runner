@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import gsap from 'gsap'
 import Experience from '../Experience.js'
-import GameConfig from '../Configs/GameConfig.js'
+import GameConfig from '../../../static/Configs/GameConfig.js'
 import ChargingBar from '../UI/ChargingBar.js'
 import UIManager from '../UI/UIManager.js'
 

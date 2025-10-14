@@ -5,6 +5,7 @@ export default class CollectableManager {
         this.factory = factory
         this.collectableTypes = Object.keys(factory.types)
         this.car = car
+        this.spawnType = "collectable"
     }
 
     shouldSpawn() { return Math.random() < 0.02 }

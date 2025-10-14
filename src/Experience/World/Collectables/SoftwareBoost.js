@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import Experience from '../../Experience.js'
-import GameConfig from '../../Configs/GameConfig.js'
+import GameConfig from '../../../../static/Configs/GameConfig.js'
 
 export default class SoftwareBoost {
     constructor(position) {
@@ -25,7 +25,6 @@ export default class SoftwareBoost {
         this.model.rotation.z = Math.PI / 2
         this.model.castShadow = true
         this.model.receiveShadow = true
-        this.scene.add(this.model)
     }
 
     update() {

@@ -1,3 +1,4 @@
+import GameConfig from "../../../static/Configs/GameConfig"
 import Experience from "../Experience"
 
 export default class SoftwareBoostTimer {
@@ -6,7 +7,7 @@ export default class SoftwareBoostTimer {
         this.eventEmitter = this.experience.eventEmitter
         this.time = this.experience.time
 
-        this.duration = 30
+        this.duration = GameConfig.softwareBoostConfig.maxSoftwareBoostTime
         this.elapsed = 0
         this.running = false
 

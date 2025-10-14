@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import Experience from '../../Experience.js'
-import GameConfig from '../../Configs/GameConfig.js'
+import GameConfig from '../../../../static/Configs/GameConfig.js'
 
 export default class FastCharger {
     constructor(position) {
@@ -24,7 +24,6 @@ export default class FastCharger {
         this.model.position.copy(this.position)
         this.model.castShadow = true
         this.model.receiveShadow = true
-        this.scene.add(this.model)
     }
 
     update() {

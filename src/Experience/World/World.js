@@ -28,17 +28,20 @@ export default class World {
             this.environment = new Environment()
 
             // Factories
-            this.obstacleFactory = new ObstacleFactory()
-            this.collectableFactory = new CollectableFactory()
+            this.obstacleFactory = new ObstacleFactory();
+            this.collectableFactory = new CollectableFactory();
 
             // Managers
-            this.obstacleManager = new ObstacleManager(this.obstacleFactory)
-            this.collectableManager = new CollectableManager(this.collectableFactory, this.car)
+            this.obstacleManager = new ObstacleManager(this.obstacleFactory);
+            this.collectableManager = new CollectableManager(this.collectableFactory, this.car);
 
             // Unified spawn system
-            this.spawnManager = new SpawnManager(this.car, this.scene)
-            this.spawnManager.registerManager(this.obstacleManager)
-            this.spawnManager.registerManager(this.collectableManager)
+            this.spawnManager = new SpawnManager(this.car, this.scene);
+
+            // ✅ Explicit type tags (no constructor name dependency)
+            this.spawnManager.registerManager(this.obstacleManager, "obstacle");
+            this.spawnManager.registerManager(this.collectableManager, "collectable");
+
 
             this.registerEvents()
         })

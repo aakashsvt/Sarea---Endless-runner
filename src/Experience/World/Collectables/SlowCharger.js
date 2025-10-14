@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import Experience from '../../Experience.js'
-import GameConfig from '../../Configs/GameConfig.js'
+import GameConfig from '../../../../static/Configs/GameConfig.js'
 
 export default class SlowCharger {
     constructor(position) {
@@ -22,7 +22,6 @@ export default class SlowCharger {
         this.model = this.resource.scene.clone()
         this.model.scale.set(0.3, 0.3, 0.3)
         this.model.position.copy(this.position)
-        this.scene.add(this.model)
     }
 
     update() {

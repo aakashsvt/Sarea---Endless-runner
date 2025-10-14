@@ -23,7 +23,6 @@ export default class Coin {
         this.model.position.copy(this.position)
         this.model.castShadow = true
         this.model.receiveShadow = true
-        this.scene.add(this.model)
     }
 
     update() {
@@ -34,7 +33,6 @@ export default class Coin {
 
     onCollision() {
         Coin.coinsCount++
-        console.log("Coin collected. Coin Count: ", Coin.coinsCount)
         this.eventEmitter.trigger('coinCollected')
         this.model.visible = false
         this.active = false

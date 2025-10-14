@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import Experience from '../../Experience.js'
-import GameConfig from '../../Configs/GameConfig.js'
+import GameConfig from '../../../../static/Configs/GameConfig.js'
 
 export default class Obstacle {
     constructor(model) {

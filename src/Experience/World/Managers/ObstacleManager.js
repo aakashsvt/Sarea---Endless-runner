@@ -2,6 +2,7 @@ export default class ObstacleManager {
     constructor(factory) {
         this.factory = factory
         this.obstacleTypes = Object.keys(factory.types)
+        this.spawnType = "obstacle"
     }
 
     shouldSpawn() { return Math.random() < 0.05 }
