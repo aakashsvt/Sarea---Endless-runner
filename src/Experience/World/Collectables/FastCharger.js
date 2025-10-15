@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import Experience from '../../Experience.js'
 import GameConfig from '../../../../static/Configs/GameConfig.js'
+import Bubble from '../../Utils/Bubble.js'
 
 export default class FastCharger {
     constructor(position) {
@@ -8,14 +9,17 @@ export default class FastCharger {
         this.scene = this.experience.scene
         this.resources = this.experience.resources
         this.resource = this.resources.items.fastChargerModel
+
         this.position = position
         this.batteryRecoveryAmount = GameConfig.chargerConfig.fastCharger.batteryRecoveryAmount
         this.batteryDepletionValue = GameConfig.chargerConfig.fastCharger.batteryDepletionValue
-        this.type = "fastCharger"
+        this.type = 'fastCharger'
         this.rotationSpeed = 0.03
-        this.setModel()
-        this.boundingBox = new THREE.Box3().setFromObject(this.model)
         this.active = true
+
+        this.setModel()
+        this.createBubble()
+        this.boundingSphere = new THREE.Sphere(this.bubble.position.clone(), 0.44)
     }
 
     setModel() {
@@ -24,12 +28,12 @@ export default class FastCharger {
         this.model.position.copy(this.position)
         this.model.castShadow = true
         this.model.receiveShadow = true
+        this.scene.add(this.model)
     }
 
-    update() {
-        if (!this.active) return
-        // this.model.rotation.y += this.rotationSpeed
-        this.boundingBox.setFromObject(this.model)
+    createBubble() {
+        const bubbleClass = new Bubble(0.4)
+        this.bubble = bubbleClass.create(this.position.x, this.position.y + 0.33, this.position.z)
     }
 
     onCollision() {
@@ -38,6 +42,7 @@ export default class FastCharger {
             maxChargeReduction: this.batteryDepletionValue
         }])
         this.model.visible = false
+        this.bubble.visible = false
         this.active = false
     }
 }

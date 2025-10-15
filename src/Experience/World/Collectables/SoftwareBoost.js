@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import Experience from '../../Experience.js'
 import GameConfig from '../../../../static/Configs/GameConfig.js'
+import Bubble from '../../Utils/Bubble.js'
 
 export default class SoftwareBoost {
     constructor(position) {
@@ -9,33 +10,41 @@ export default class SoftwareBoost {
         this.resources = this.experience.resources
         this.resource = this.resources.items.wrenchModel
         this.position = position
-        this.maxSoftwareUpdateTime = GameConfig.softwareBoostConfig.maxSoftwareUpdateTime
-        this.type = "softwareBoost"
+        this.type = 'softwareBoost'
         this.rotationSpeed = 0.03
-        this.setModel()
-        this.boundingBox = new THREE.Box3().setFromObject(this.model)
         this.active = true
+
+        this.setModel()
+        this.createBubble()
+        this.boundingSphere = new THREE.Sphere(this.bubble.position.clone(), 0.27)
     }
 
     setModel() {
         this.model = this.resource.scene.clone()
-        this.model.scale.set(0.08, 0.08, 0.08)
+        this.model.scale.set(0.07, 0.07, 0.07)
         this.model.position.copy(this.position)
-        this.model.position.y += 0.2
+        this.model.position.y += 0.27
         this.model.rotation.z = Math.PI / 2
         this.model.castShadow = true
         this.model.receiveShadow = true
+        this.scene.add(this.model)
+    }
+
+    createBubble() {
+        const bubbleClass = new Bubble(0.27)
+        this.bubble = bubbleClass.create(this.position.x, 0.25, this.position.z)
     }
 
     update() {
-        if (!this.active) return
-        this.model.rotation.y += this.rotationSpeed
-        this.boundingBox.setFromObject(this.model)
+        if (this.active) {
+            this.model.rotation.y += this.rotationSpeed
+        }
     }
 
     onCollision() {
         this.experience.eventEmitter.trigger('softwareBoostPickup', [])
         this.model.visible = false
+        this.bubble.visible = false
         this.active = false
     }
 }

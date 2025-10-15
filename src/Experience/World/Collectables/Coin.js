@@ -3,6 +3,7 @@ import Experience from '../../Experience.js'
 
 export default class Coin {
     static coinsCount = 0
+
     constructor(position) {
         this.experience = new Experience()
         this.scene = this.experience.scene
@@ -12,6 +13,7 @@ export default class Coin {
         this.position = position
         this.type = "coin"
         this.rotationSpeed = 0.03
+
         this.setModel()
         this.boundingBox = new THREE.Box3().setFromObject(this.model)
         this.active = true

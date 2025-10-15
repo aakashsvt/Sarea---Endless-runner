@@ -19,12 +19,12 @@ export default class Environment {
     }
 
     setAmbientLight() {
-        this.ambientLight = new THREE.AmbientLight('rgb(190, 190, 186)', 0.4)
+        this.ambientLight = new THREE.AmbientLight('rgb(190, 190, 186)', 1)
         this.scene.add(this.ambientLight)
     }
 
     setSunLight() {
-        this.sunLight = new THREE.DirectionalLight('rgb(255, 255, 255)', 5)
+        this.sunLight = new THREE.DirectionalLight('rgb(255, 255, 255)', 2.5)
         this.sunLight.castShadow = false
         this.sunLight.shadow.mapSize.set(1024, 1024)
         this.sunLight.shadow.normalBias = 0.05

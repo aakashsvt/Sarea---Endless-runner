@@ -147,20 +147,35 @@ export default class SpawnManager {
         }
 
         const carBB = new THREE.Box3().setFromObject(this.car.model);
+
         for (let i = this.entities.length - 1; i >= 0; i--) {
             const e = this.entities[i];
             e.update?.(delta);
 
-            if (e.boundingBox && carBB.intersectsBox(e.boundingBox)) {
+            let collided = false;
+
+            // --- Check based on bounding type ---
+            if (e.boundingSphere) {
+                collided = carBB.intersectsSphere(e.boundingSphere);
+            } 
+            else if (e.boundingBox) {
+                collided = carBB.intersectsBox(e.boundingBox);
+            }
+
+            // --- Handle collision ---
+            if (collided) {
                 e.onCollect?.(this.car);
                 e.onCollision?.(this.car);
                 this.scene.remove(e.model);
+                if (e.bubble) this.scene.remove(e.bubble);
                 this.entities.splice(i, 1);
                 continue;
             }
 
+            // --- Cleanup far entities ---
             if (e.model.position.z > carZ + this.cleanupDistance) {
                 this.scene.remove(e.model);
+                if (e.bubble) this.scene.remove(e.bubble);
                 this.entities.splice(i, 1);
             }
         }
