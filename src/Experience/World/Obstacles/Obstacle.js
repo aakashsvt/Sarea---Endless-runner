@@ -3,14 +3,14 @@ import Experience from '../../Experience.js'
 import GameConfig from '../../../../static/Configs/GameConfig.js'
 
 export default class Obstacle {
-    constructor(model) {
+    constructor(model, type) {
         this.experience = new Experience()
         this.eventEmitter = this.experience.eventEmitter
         this.model = model
         this.boundingBox = new THREE.Box3().setFromObject(this.model)
-        this.type = "obstacle"
+        this.type = type
         this.active = false
-        this.damage = GameConfig.obstacleConfig.damage
+        this.damage = GameConfig.obstacleConfig[this.type].damage
     }
 
     spawn(x, z) {

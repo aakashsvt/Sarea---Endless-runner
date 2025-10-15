@@ -19,9 +19,9 @@ export default {
     },
 
     car: {
-        speed: 8,
-        acceleration: 0.07,
-        maxSpeed: 15,
+        speed: 10,
+        acceleration: 0.09,
+        maxSpeed: 17,
         wheelRadius: 0.2,
         scale: 0.065,
         startCharge: 65,
@@ -53,7 +53,10 @@ export default {
     },
 
     obstacleConfig: {
-        damage: 10,
+        type1: { damage: 30 },
+        type2: { damage: 20 },
+        type3: { damage: 15 },
+        type4: { damage: 20 },
     },
 
     chargerConfig: {

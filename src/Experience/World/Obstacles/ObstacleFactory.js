@@ -2,7 +2,6 @@ import * as THREE from 'three'
 import Obstacle from './Obstacle.js'
 import Experience from '../../Experience.js'
 
-// for position scaling we can use Transform 
 const OBSTACLES_SCALING = {
     type1: 0.12, 
     type2: 0.2, 
@@ -24,10 +23,10 @@ export default class ObstacleFactory {
         }
 
         this.types = {
-            type1: () => this.createObstacleFromModel('type1Obstacle', OBSTACLES_SCALING.type1),
-            type2: () => this.createObstacleFromModel('type2Obstacle', OBSTACLES_SCALING.type2),
-            type3: () => this.createObstacleFromModel('type3Obstacle', OBSTACLES_SCALING.type3),
-            type4: () => this.createObstacleFromModel('type4Obstacle', OBSTACLES_SCALING.type4),
+            type1: () => this.createObstacleFromModel('type1Obstacle', OBSTACLES_SCALING.type1, 'type1'),
+            type2: () => this.createObstacleFromModel('type2Obstacle', OBSTACLES_SCALING.type2, 'type2'),
+            type3: () => this.createObstacleFromModel('type3Obstacle', OBSTACLES_SCALING.type3, 'type3'),
+            type4: () => this.createObstacleFromModel('type4Obstacle', OBSTACLES_SCALING.type4, 'type4'),
         }
     }
 
@@ -39,7 +38,7 @@ export default class ObstacleFactory {
         return this.types[type]()
     }
 
-    createObstacleFromModel(modelKey, scale = 1) {
+    createObstacleFromModel(modelKey, scale = 1, type) {
         const model = this.obstacleModels[modelKey]
         if (!model) {
             console.warn(`Model "${modelKey}" not found, using fallback.`)
@@ -56,7 +55,7 @@ export default class ObstacleFactory {
             }
         })
 
-        return new Obstacle(modelScene)
+        return new Obstacle(modelScene, type)
     }
 
     createFallbackObstacle() {
