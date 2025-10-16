@@ -97,7 +97,7 @@ export default class Environment {
                 }
 
                 // car top glass material env map intensity is made 0.1
-                if (child.name === 'Mesh_9_9') {
+                if (child.name === 'Mesh_9_3') {
                     child.material.envMapIntensity = 0.1
                     child.material.needsUpdate = true;
                 }
