@@ -34,30 +34,23 @@ export default {
     spawnValues: {
         startOffset: 50,
         minSpacing: 4,
-        maxSpacing: 10,
+        maxSpacing: 8,
         segmentLength: 100,
         visibleDistance: 100,
         cleanupDistance: 2,
     },
 
     phaseConfig: {
-        easy: { duration: 30, totalEntities: 14, obstacleRatio: 0.55, collectableRatio: 0.45 },
-        medium: { duration: 120, totalEntities: 26, obstacleRatio: 0.65, collectableRatio: 0.35 },
-        hard: { duration: Infinity, totalEntities: 34, obstacleRatio: 0.75, collectableRatio: 0.25 },
+        easy: { duration: 30, totalEntities: 150, obstaclePatternPercentage: 30, collectablePatternPercentage: 70 },
+        medium: { duration: 120, totalEntities: 200, obstaclePatternPercentage: 60, collectablePatternPercentage: 40 },
+        hard: { duration: Infinity, totalEntities: 230, obstaclePatternPercentage: 75, collectablePatternPercentage: 25 },
     },
 
     collectableSpawnRates: {
-        easy: { coin: 65, fastCharger: 10, slowCharger: 15, softwareBoost: 10 },
-        medium: { coin: 60, fastCharger: 15, slowCharger: 15, softwareBoost: 10 },
-        hard: { coin: 55, fastCharger: 15, slowCharger: 20, softwareBoost: 10 },
+        easy: { coin: 60, fastCharger: 20, slowCharger: 15, softwareBoost: 5 },
+        medium: { coin: 55, fastCharger: 20, slowCharger: 15, softwareBoost: 10 },
+        hard: { coin: 50, fastCharger: 20, slowCharger: 20, softwareBoost: 10 },
     },
-
-    collectableSpawnRates: {
-        easy: { coin: 75, fastCharger: 8, slowCharger: 12, softwareBoost: 5 },
-        medium: { coin: 65, fastCharger: 12, slowCharger: 15, softwareBoost: 8 },
-        hard: { coin: 60, fastCharger: 15, slowCharger: 15, softwareBoost: 10 },
-    },
-
 
     obstacleConfig: {
         type1: { damage: 30 },

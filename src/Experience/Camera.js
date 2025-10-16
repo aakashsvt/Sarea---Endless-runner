@@ -22,8 +22,11 @@ export default class Camera {
     }
 
     setInstance() {
+        const fov = window.innerWidth < 500 ? 40 : 30 
+        // const fov = 30
+
         this.instance = new THREE.PerspectiveCamera(
-            30,
+            fov,
             this.sizes.width / this.sizes.height,
             0.5,
             80
@@ -38,6 +41,7 @@ export default class Camera {
     }
 
     resize() {
+        this.instance.fov = window.innerWidth < 500 ? 40 : 30
         this.instance.aspect = this.sizes.width / this.sizes.height
         this.instance.updateProjectionMatrix()
     }

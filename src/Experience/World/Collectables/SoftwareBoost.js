@@ -5,7 +5,6 @@ import Bubble from '../../Utils/Bubble.js'
 
 export default class SoftwareBoost {
     constructor(position) {
-        console.log(position)
         this.experience = new Experience()
         this.scene = this.experience.scene
         this.resources = this.experience.resources
@@ -14,7 +13,6 @@ export default class SoftwareBoost {
         this.type = 'softwareBoost'
         this.rotationSpeed = 0.03
         this.active = true
-
         this.setModel()
         this.createBubble()
         this.boundingSphere = new THREE.Sphere(this.bubble.position.clone(), 0.27)
