@@ -5,6 +5,7 @@ import Bubble from '../../Utils/Bubble.js'
 
 export default class SoftwareBoost {
     constructor(position) {
+        console.log(position)
         this.experience = new Experience()
         this.scene = this.experience.scene
         this.resources = this.experience.resources

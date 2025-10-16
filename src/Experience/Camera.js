@@ -25,7 +25,7 @@ export default class Camera {
         this.instance = new THREE.PerspectiveCamera(
             30,
             this.sizes.width / this.sizes.height,
-            0.1,
+            0.5,
             80
         )
         this.instance.position.set(0, 1, 3)
