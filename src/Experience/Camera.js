@@ -23,7 +23,6 @@ export default class Camera {
 
     setInstance() {
         const fov = window.innerWidth < 500 ? 40 : 30 
-        // const fov = 30
 
         this.instance = new THREE.PerspectiveCamera(
             fov,

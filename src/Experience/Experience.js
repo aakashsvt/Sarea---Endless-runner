@@ -10,6 +10,7 @@ import Resources from './Utils/Resources.js'
 
 import sources from './sources.js'
 import EventEmitter from './Utils/EventEmitter.js'
+import AudioManager from './World/Managers/AudioManager.js'
 
 let instance = null
 
@@ -38,6 +39,7 @@ export default class Experience
         this.scene = new THREE.Scene()
         this.resources = new Resources(sources)
         this.camera = new Camera()
+        this.audioManager =  new AudioManager()
         this.renderer = new Renderer()
         this.world = new World()
 

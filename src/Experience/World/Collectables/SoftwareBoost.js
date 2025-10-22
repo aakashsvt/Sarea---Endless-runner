@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import Experience from '../../Experience.js'
-import GameConfig from '../../../../static/Configs/GameConfig.js'
 import Bubble from '../../Utils/Bubble.js'
+import GameConfig from '../../../../static/Configs/GameConfig.js'
 
 export default class SoftwareBoost {
     constructor(position) {
@@ -13,16 +13,17 @@ export default class SoftwareBoost {
         this.type = 'softwareBoost'
         this.rotationSpeed = 0.03
         this.active = true
+        this.yOffset = GameConfig.spawnValues.yOffset + 0.25
         this.setModel()
         this.createBubble()
-        this.boundingSphere = new THREE.Sphere(this.bubble.position.clone(), 0.27)
+        this.boundingSphere = new THREE.Sphere(this.bubble.position.clone(), 0.28)
     }
 
     setModel() {
         this.model = this.resource.scene.clone()
-        this.model.scale.set(0.07, 0.07, 0.07)
+        this.model.scale.set(0.068, 0.1, 0.068)
         this.model.position.copy(this.position)
-        this.model.position.y += 0.27
+        this.model.position.y = this.yOffset
         this.model.rotation.z = Math.PI / 2
         this.model.castShadow = true
         this.model.receiveShadow = true
@@ -30,8 +31,8 @@ export default class SoftwareBoost {
     }
 
     createBubble() {
-        const bubbleClass = new Bubble(0.27)
-        this.bubble = bubbleClass.create(this.position.x, 0.25, this.position.z)
+        const bubbleClass = new Bubble(0.28)
+        this.bubble = bubbleClass.create(this.position.x, this.position.y + 0.3, this.position.z)
     }
 
     update() {

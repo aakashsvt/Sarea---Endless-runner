@@ -1,11 +1,13 @@
 import * as THREE from "three";
 import GameConfig from "../../../../static/Configs/GameConfig";
+import Experience from "../../Experience";
 
 const TYPES = GameConfig.types;
 
 export default class SpawnManager {
-    constructor(car, scene) {
-        this.scene = scene;
+    constructor(car) {
+        this.experience = new Experience()
+        this.scene = this.experience.scene
         this.car = car;
         this.entities = [];
         this.managers = [];
@@ -34,19 +36,28 @@ export default class SpawnManager {
 
         // Obstacle patterns
         this.obstaclePatterns = {
-            type3BeforeType1: (laneIndex) => [
-                { type: "type3", laneIndex },
-                { type: "type1", laneIndex },
+            type3: (laneIndex) => [
+                { type: "type3", laneIndex : laneIndex },
             ],
             type2Line: (laneIndex) => [
-                { type: "type2", laneIndex },
+                { type: "type2", laneIndex : laneIndex },
                 { type: "type2", laneIndex: laneIndex },
                 { type: "type2", laneIndex: laneIndex },
             ],
-            type3Line: (laneIndex) => [
-                { type: "type3", laneIndex },
-                { type: "type3", laneIndex: laneIndex },
-                { type: "type3", laneIndex: laneIndex },
+            type2LineWithType3: (laneIndex) => [
+                { type: "type3", laneIndex : laneIndex },
+                { type: "type2", laneIndex : laneIndex },
+                { type: "type2", laneIndex: laneIndex },
+            ],
+            type4Line: (laneIndex) => [
+                { type: "type4", laneIndex : laneIndex },
+                { type: "type4", laneIndex: laneIndex },
+                { type: "type4", laneIndex: laneIndex },
+            ],
+            type4LineWithType3: (laneIndex) => [
+                { type: "type3", laneIndex : laneIndex },
+                { type: "type4", laneIndex : laneIndex },
+                { type: "type4", laneIndex: laneIndex },
             ],
         };
 
@@ -92,7 +103,9 @@ export default class SpawnManager {
     }
 
     chooseObstaclePattern() {
-        return Math.random() < 0.5 ? "type3BeforeType1" : "type2Line";
+        const patternNames = Object.keys(this.obstaclePatterns);
+        const randomIndex = Math.floor(Math.random() * patternNames.length);
+        return patternNames[randomIndex];
     }
 
     spawnObstaclePattern(baseZ) {
@@ -106,7 +119,7 @@ export default class SpawnManager {
 
         items.forEach((it, i) => {
             const x = this.laneIndexToX(it.laneIndex);
-            const zOffset = i * 1;
+            const zOffset = i * 1.2;
             const obstacle = manager.factory.create(it.type);
             obstacle.spawn(x, baseZ - zOffset);
             this.scene.add(obstacle.model);
@@ -118,7 +131,6 @@ export default class SpawnManager {
         return items.length;
     }
 
-
     spawnCollectable(baseZ) {
         if (!this.collectableManagers.length) return 0;
         const manager = this.collectableManagers[0];
@@ -127,11 +139,11 @@ export default class SpawnManager {
 
         const rates = GameConfig.collectableSpawnRates[this.phase];
         const r = Math.random() * 100;
-        let type = TYPES.COLLECTABLE.COIN;
+        let type = null
 
         if (r < rates.softwareBoost) type = TYPES.COLLECTABLE.SOFTWARE_BOOST;
         else if (r < rates.softwareBoost + rates.slowCharger) type = TYPES.COLLECTABLE.SLOW_CHARGER;
-        else if (r < rates.softwareBoost + rates.slowCharger + rates.fastCharger) type = TYPES.COLLECTABLE.FAST_CHARGER;
+        else  type = TYPES.COLLECTABLE.FAST_CHARGER;
 
         const x = this.laneIndexToX(laneIndex);
         const collectable = manager.factory.create(type, new THREE.Vector3(x, 0, baseZ));

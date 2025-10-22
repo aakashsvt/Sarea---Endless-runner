@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import Experience from '../../Experience.js'
+import GameConfig from '../../../../static/Configs/GameConfig.js'
 
 export default class Coin {
     static coinsCount = 0
@@ -13,7 +14,7 @@ export default class Coin {
         this.position = position
         this.type = "coin"
         this.rotationSpeed = 0.03
-
+        this.yOffset = GameConfig.spawnValues.yOffset
         this.setModel()
         this.boundingBox = new THREE.Box3().setFromObject(this.model)
         this.active = true
@@ -21,8 +22,9 @@ export default class Coin {
 
     setModel() {
         this.model = this.resource.scene.clone()
-        this.model.scale.set(0.8, 0.8, 0.8)
+        this.model.scale.set(0.7, 0.7, 0.7)
         this.model.position.copy(this.position)
+        this.model.position.y = this.yOffset
         this.model.castShadow = true
         this.model.receiveShadow = true
     }

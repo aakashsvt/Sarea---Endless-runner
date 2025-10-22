@@ -20,7 +20,7 @@ export default {
 
     car: {
         speed: 10,
-        acceleration: 0.09,
+        acceleration: 0.095,
         maxSpeed: 17,
         wheelRadius: 0.2,
         scale: 0.065,
@@ -33,23 +33,24 @@ export default {
 
     spawnValues: {
         startOffset: 50,
-        minSpacing: 4,
-        maxSpacing: 8,
+        minSpacing: 5.5,
+        maxSpacing: 12,
         segmentLength: 100,
         visibleDistance: 100,
         cleanupDistance: 2,
+        yOffset: 0.1,
     },
 
     phaseConfig: {
-        easy: { duration: 30, totalEntities: 150, obstaclePatternPercentage: 30, collectablePatternPercentage: 70 },
-        medium: { duration: 120, totalEntities: 200, obstaclePatternPercentage: 60, collectablePatternPercentage: 40 },
-        hard: { duration: Infinity, totalEntities: 230, obstaclePatternPercentage: 75, collectablePatternPercentage: 25 },
+        easy: { duration: 30, totalEntities: 150, obstaclePatternPercentage: 50, collectablePatternPercentage: 50 },
+        medium: { duration: 30, totalEntities: 155, obstaclePatternPercentage: 50, collectablePatternPercentage: 50 },
+        hard: { duration: Infinity, totalEntities: 160, obstaclePatternPercentage: 50, collectablePatternPercentage: 50 },
     },
 
     collectableSpawnRates: {
-        easy: { coin: 60, fastCharger: 20, slowCharger: 15, softwareBoost: 5 },
-        medium: { coin: 55, fastCharger: 20, slowCharger: 15, softwareBoost: 10 },
-        hard: { coin: 50, fastCharger: 20, slowCharger: 20, softwareBoost: 10 },
+        easy: { coin: 60, fastCharger: 10, slowCharger: 10, softwareBoost: 5 },
+        medium: { coin: 55, fastCharger: 15, slowCharger: 15, softwareBoost: 5 },
+        hard: { coin: 50, fastCharger: 10, slowCharger: 10, softwareBoost: 5 },
     },
 
     obstacleConfig: {

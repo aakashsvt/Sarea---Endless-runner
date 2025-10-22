@@ -36,7 +36,7 @@ export default class World {
             this.collectableManager = new CollectableManager(this.collectableFactory, this.car);
 
             // Unified spawn system
-            this.spawnManager = new SpawnManager(this.car, this.scene);
+            this.spawnManager = new SpawnManager(this.car);
 
             // ✅ Explicit type tags (no constructor name dependency)
             this.spawnManager.registerManager(this.obstacleManager, "obstacle");

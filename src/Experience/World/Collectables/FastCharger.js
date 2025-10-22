@@ -16,16 +16,17 @@ export default class FastCharger {
         this.type = 'fastCharger'
         this.rotationSpeed = 0.03
         this.active = true
-
+        this.yOffset = GameConfig.spawnValues.yOffset
         this.setModel()
         this.createBubble()
-        this.boundingSphere = new THREE.Sphere(this.bubble.position.clone(), 0.44)
+        this.boundingSphere = new THREE.Sphere(this.bubble.position.clone(), 0.3)
     }
 
     setModel() {
         this.model = this.resource.scene.clone()
-        this.model.scale.set(0.03, 0.03, 0.03)
+        this.model.scale.set(0.025, 0.025, 0.025)
         this.model.position.copy(this.position)
+        this.model.position.y = this.yOffset
         this.model.castShadow = true
         this.model.receiveShadow = true
         this.scene.add(this.model)
