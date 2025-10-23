@@ -15,23 +15,23 @@ export default class SlowCharger {
         this.type = 'slowCharger'
         this.rotationSpeed = 0.03
         this.active = true
-        this.yOffset = GameConfig.spawnValues.yOffset
+        this.yOffset = GameConfig.spawnValues.yOffset + 0.2
         this.setModel()
         this.createBubble()
-        this.boundingSphere = new THREE.Sphere(this.bubble.position.clone(), 0.25)
+        this.boundingSphere = new THREE.Sphere(this.bubble.position.clone(), 0.38)
     }
 
     setModel() {
         this.model = this.resource.scene.clone()
-        this.model.scale.set(0.3, 0.3, 0.3)
+        this.model.scale.set(0.4, 0.4, 0.4)
         this.model.position.copy(this.position)
         this.model.position.y = this.yOffset
         this.scene.add(this.model)
     }
 
     createBubble() {
-        const bubbleClass = new Bubble(0.25)
-        this.bubble = bubbleClass.create(this.position.x, this.position.y + 0.3, this.position.z)
+        const bubbleClass = new Bubble(0.38)
+        this.bubble = bubbleClass.create(this.position.x, this.position.y + 0.55, this.position.z)
     }
 
     onCollision() {
@@ -42,5 +42,11 @@ export default class SlowCharger {
         this.model.visible = false
         this.bubble.visible = false
         this.active = false
+    }
+
+    update() {
+        if (this.active) {
+            this.model.rotation.y += this.rotationSpeed
+        }
     }
 }

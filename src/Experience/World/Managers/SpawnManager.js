@@ -43,6 +43,7 @@ export default class SpawnManager {
                 { type: "type2", laneIndex : laneIndex },
                 { type: "type2", laneIndex: laneIndex },
                 { type: "type2", laneIndex: laneIndex },
+                { type: "type2", laneIndex: laneIndex },
             ],
             type2LineWithType3: (laneIndex) => [
                 { type: "type3", laneIndex : laneIndex },
@@ -51,6 +52,7 @@ export default class SpawnManager {
             ],
             type4Line: (laneIndex) => [
                 { type: "type4", laneIndex : laneIndex },
+                { type: "type4", laneIndex: laneIndex },
                 { type: "type4", laneIndex: laneIndex },
                 { type: "type4", laneIndex: laneIndex },
             ],
@@ -119,7 +121,7 @@ export default class SpawnManager {
 
         items.forEach((it, i) => {
             const x = this.laneIndexToX(it.laneIndex);
-            const zOffset = i * 1.2;
+            const zOffset = i * 2;
             const obstacle = manager.factory.create(it.type);
             obstacle.spawn(x, baseZ - zOffset);
             this.scene.add(obstacle.model);
@@ -142,7 +144,9 @@ export default class SpawnManager {
         let type = null
 
         if (r < rates.softwareBoost) type = TYPES.COLLECTABLE.SOFTWARE_BOOST;
+        // 5
         else if (r < rates.softwareBoost + rates.slowCharger) type = TYPES.COLLECTABLE.SLOW_CHARGER;
+        // 15
         else  type = TYPES.COLLECTABLE.FAST_CHARGER;
 
         const x = this.laneIndexToX(laneIndex);
@@ -188,12 +192,15 @@ export default class SpawnManager {
             const r = Math.random();
 
             if (r < obstacleChance) {
+                // 50
                 this.spawnObstaclePattern(this.nextSpawnZ);
             }
             else if (r < obstacleChance + collectablePatternChance * 0.7) {
+                // 85 - 50 = 35
                 this.spawnCoinPattern(this.nextSpawnZ);
             }
             else {
+                // 15
                 this.spawnCollectable(this.nextSpawnZ);
             }
             this.nextSpawnZ -= this.minSpacing + Math.random() * (this.maxSpacing - this.minSpacing);

@@ -16,23 +16,21 @@ export default class SoftwareBoost {
         this.yOffset = GameConfig.spawnValues.yOffset + 0.25
         this.setModel()
         this.createBubble()
-        this.boundingSphere = new THREE.Sphere(this.bubble.position.clone(), 0.28)
+        this.boundingSphere = new THREE.Sphere(this.bubble.position.clone(), 0.29)
     }
 
     setModel() {
         this.model = this.resource.scene.clone()
-        this.model.scale.set(0.068, 0.1, 0.068)
+        this.model.scale.set(0.068, 0.2, 0.068)
         this.model.position.copy(this.position)
         this.model.position.y = this.yOffset
         this.model.rotation.z = Math.PI / 2
-        this.model.castShadow = true
-        this.model.receiveShadow = true
         this.scene.add(this.model)
     }
 
     createBubble() {
-        const bubbleClass = new Bubble(0.28)
-        this.bubble = bubbleClass.create(this.position.x, this.position.y + 0.3, this.position.z)
+        const bubbleClass = new Bubble(0.29)
+        this.bubble = bubbleClass.create(this.position.x, this.position.y + 0.33, this.position.z)
     }
 
     update() {

@@ -33,7 +33,7 @@ export default {
 
     spawnValues: {
         startOffset: 50,
-        minSpacing: 5.5,
+        minSpacing: 6,
         maxSpacing: 12,
         segmentLength: 100,
         visibleDistance: 100,
@@ -48,9 +48,9 @@ export default {
     },
 
     collectableSpawnRates: {
-        easy: { coin: 60, fastCharger: 10, slowCharger: 10, softwareBoost: 5 },
-        medium: { coin: 55, fastCharger: 15, slowCharger: 15, softwareBoost: 5 },
-        hard: { coin: 50, fastCharger: 10, slowCharger: 10, softwareBoost: 5 },
+        easy: { fastCharger: 48, slowCharger: 48, softwareBoost: 6 },
+        medium: { fastCharger: 48, slowCharger: 48, softwareBoost: 6 },
+        hard: { fastCharger: 48, slowCharger: 48, softwareBoost: 6 },
     },
 
     obstacleConfig: {

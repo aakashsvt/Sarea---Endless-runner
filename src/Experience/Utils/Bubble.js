@@ -11,7 +11,7 @@ export default class Bubble {
         this.material = new THREE.MeshPhongMaterial({
             color: new THREE.Color('#b5c8f0'),
             transparent: true,
-            opacity: 0.25,
+            opacity: 0.2,
             shininess: 100,
         });
     }
