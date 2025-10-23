@@ -8,14 +8,37 @@
     <link rel="stylesheet" href="./style.css">
 </head>
 
-<body>      
-    <!-- Loading Screen -->
-    <!-- <div class="parent w-full h-full flex items-center justify-center">
-        <div class="loading-screen w-full h-full bg-[#060D20] z-200">
-            <img src="/textures/Images/background-img.png" alt="logo" class="w-full h-full object-cover object-center opacity-10">
-         
+<body>
+    <div class="parent w-full h-full flex items-center justify-center">
+        <!-- Loading Screen -->
+        <!-- <div class="loading-screen w-full h-full bg-[#060D20] z-200 flex items-center justify-center">
+            <img src="/textures/Images/background-img.png" alt="logo" class="absolute top-0 left-0 w-full h-full object-cover object-center opacity-50">
+        </div> -->
+
+        <!-- Start Screen -->
+        <div class="start-screen w-full h-full bg-[#060D20] z-200 flex">
+            <img src="/textures/Images/background-img.png" alt="logo"
+                class="absolute top-0 left-0 w-full h-full object-cover object-center opacity-50">
+            <div
+                class="logo-text font-[Komikazoom] absolute top-[50%] md:top-[43%] left-1/2 -translate-x-1/2 -translate-y-1/2 font-normal text-[115px] md:text-[241px] text-center text-[#FFFFFF] z-201">
+                SAREA
+            </div>
+
+            <button
+                class="start-btn absolute bottom-[10%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-201 w-[202px] h-[50px] md:w-[426px] md:h-[106px] bg-[#1B162A] border border-[#FFFFFF] rounded-[6px] shadow-[0px_3.8px_0px_0px_#FFFFFF47] md:shadow-[0px_8px_0px_0px_#FFFFFF47] flex items-center justify-center">
+                <div
+                    class="btn-img w-[188px] h-[40px] md:w-[396px] md:h-[86px] bg-[url('/textures/Images/button-bg.png')] bg-no-repeat bg-center bg-cover flex items-center justify-center">
+                    <div
+                        class="start-btn-text font-[Koulen] font-normal text-[39px] md:text-[82.48px] text-center text-[#142340]">
+                        START</div>
+                </div>
+            </button>
+
+            <button class="flex items-center justify-center absolute top-[4%] right-[4%] md:top-[2.5%] md:right-[1.9%] bg-[#1B162A] border-[0.48px] border-white rounded-[2.86px] shadow-[0px_3.81px_0px_0px_#FFFFFF47] w-[42px] h-[42px] md:bg-[#1B162A] md:border-white md:rounded-[6px] md:shadow-[0px_8px_0px_0px_#FFFFFF47] md:w-[90px] md:h-[90px] z-201">
+                <img src="/textures/Images/cart.png" alt="cart-btn" class="md:w-[53px] md:h-[51px] w-[25px] h-[24px]">
+            </button>
         </div>
-    </div> -->
+    </div>
     <canvas class="webgl"></canvas>
     <script type="module" src="./script.js"></script>
 </body>
