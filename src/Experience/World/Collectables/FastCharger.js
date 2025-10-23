@@ -16,7 +16,7 @@ export default class FastCharger {
         this.type = 'fastCharger'
         this.rotationSpeed = 0.03
         this.active = true
-        this.yOffset = GameConfig.spawnValues.yOffset + 0.2
+        this.yOffset = GameConfig.spawnValues.yOffset + 0.3
         this.setModel()
         this.createBubble()
         this.boundingSphere = new THREE.Sphere(this.bubble.position.clone(), 0.35)
@@ -34,7 +34,7 @@ export default class FastCharger {
 
     createBubble() {
         const bubbleClass = new Bubble(0.35)
-        this.bubble = bubbleClass.create(this.position.x, this.position.y + 0.5, this.position.z)
+        this.bubble = bubbleClass.create(this.position.x, this.position.y + 0.6, this.position.z)
     }
 
     onCollision() {

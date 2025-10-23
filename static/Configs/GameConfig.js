@@ -21,7 +21,7 @@ export default {
     car: {
         speed: 10,
         acceleration: 0.095,
-        maxSpeed: 17,
+        maxSpeed: 20,
         wheelRadius: 0.2,
         scale: 0.065,
         startCharge: 65,
@@ -33,7 +33,7 @@ export default {
 
     spawnValues: {
         startOffset: 50,
-        minSpacing: 6,
+        minSpacing: 7,
         maxSpacing: 12,
         segmentLength: 100,
         visibleDistance: 100,

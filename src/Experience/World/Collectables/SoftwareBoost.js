@@ -25,6 +25,11 @@ export default class SoftwareBoost {
         this.model.position.copy(this.position)
         this.model.position.y = this.yOffset
         this.model.rotation.z = Math.PI / 2
+        this.model.traverse((child) => {
+            if (child.name == 'Object_4') {
+                child.material.color.set(new THREE.Color('#ffffff'))
+            }
+        })
         this.scene.add(this.model)
     }
 

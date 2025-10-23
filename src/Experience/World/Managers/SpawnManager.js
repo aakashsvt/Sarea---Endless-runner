@@ -36,9 +36,6 @@ export default class SpawnManager {
 
         // Obstacle patterns
         this.obstaclePatterns = {
-            type3: (laneIndex) => [
-                { type: "type3", laneIndex : laneIndex },
-            ],
             type2Line: (laneIndex) => [
                 { type: "type2", laneIndex : laneIndex },
                 { type: "type2", laneIndex: laneIndex },

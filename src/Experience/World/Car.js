@@ -34,6 +34,7 @@ export default class Car {
 
         this.isDead = false
         this.isLaneChanging = false
+        this.elapsedTime = 0
         this.uiManager = new UIManager()
         this.chargingBar = this.uiManager.chargingBar
         this.setModel()
@@ -161,10 +162,14 @@ export default class Car {
         if (this.isDead) return
 
         const delta = this.time.delta * 0.001
+        this.elapsedTime += delta
 
         if (this.speed < this.maxSpeed) {
             this.speed += this.acceleration * delta
-            if (this.speed > this.maxSpeed) this.speed = this.maxSpeed
+            if (this.speed > this.maxSpeed) {
+                this.speed = this.maxSpeed
+                console.log('max speed reached after seconds : ', this.elapsedTime);
+            }
         }
 
         const previousZ = this.model.position.z
@@ -172,7 +177,7 @@ export default class Car {
         const distanceMoved = previousZ - this.model.position.z
 
         const rotationAngle = distanceMoved / this.wheelRadius
-
+ 
         for (let wheel of Object.values(this.wheels)) wheel.rotation.x += rotationAngle
 
         if (this.isSoftwareBoostActive) {
