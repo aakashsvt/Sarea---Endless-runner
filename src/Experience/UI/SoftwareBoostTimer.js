@@ -11,7 +11,9 @@ export default class SoftwareBoostTimer {
         this.elapsed = 0
         this.running = false
 
-        this.createHTML()
+        this.container = document.getElementById("boostTimerContainer")
+        this.segments = this.container.querySelectorAll(".segment")
+
         this.hide()
 
         this.eventEmitter.on("softwareBoostPickup", () => {
@@ -19,53 +21,41 @@ export default class SoftwareBoostTimer {
         })
 
         this.eventEmitter.on("gameOver", () => {
-            // this.hide()
             this.running = false
         })
-    }
-
-    createHTML() {
-        this.container = document.createElement("div")
-        this.container.id = "boostTimerContainer"
-        this.container.innerHTML = `
-        <svg viewBox="0 0 120 120" class="boost-timer-svg">
-            <circle class="bg-ring" cx="60" cy="60" r="50"></circle>
-            <circle class="progress-ring" cx="60" cy="60" r="50"></circle>
-            <circle class="inner-circle" cx="60" cy="60" r="38"></circle>
-        </svg>
-        `
-        document.body.appendChild(this.container)
-
-        this.radius = 50
-        this.circumference = 2 * Math.PI * this.radius
-        this.progressRing = this.container.querySelector(".progress-ring")
-        this.progressRing.style.strokeDasharray = this.circumference
-        this.progressRing.style.strokeDashoffset = this.circumference
     }
 
     start() {
         this.elapsed = 0
         this.running = true
         this.show()
-        this.update(0)
+        this.update()
     }
 
     update() {
         if (!this.running) return
+
         this.elapsed += this.time.delta / 1000
         const t = Math.min(this.elapsed / this.duration, 1)
-        const offset = this.circumference * t
-        this.progressRing.style.strokeDashoffset = offset
+        const segmentsToShow = Math.ceil((1 - t) * this.segments.length)
+
+        this.segments.forEach((segment, index) => {
+            segment.style.opacity = index < segmentsToShow ? 1 : 0.2
+        })
 
         if (this.elapsed >= this.duration) {
             this.running = false
             this.hide()
-            this.progressRing.style.strokeDashoffset = this.circumference
+            this.resetSegments()
         }
     }
 
+    resetSegments() {
+        this.segments.forEach(s => s.style.opacity = 1)
+    }
+
     show() {
-        this.container.style.display = "block"
+        this.container.style.display = "flex"
     }
 
     hide() {

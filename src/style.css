@@ -14,9 +14,37 @@
     font-style: normal;
 }
 
+@layer utilities {
+    .arc-mask {
+        mask: radial-gradient(farthest-side, transparent calc(100% - var(--arc-thickness)), black 0);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--arc-thickness)), black 0);
+    }
+
+    .arc-bg {
+        background: conic-gradient(rgba(60, 60, 80, 0.4) 0deg 292deg, transparent 292deg 360deg);
+    }
+
+    .progress-arc {
+        background: conic-gradient(#CFFA52 var(--start, 0deg) calc(var(--start, 0deg) + var(--deg, 0deg)),
+                transparent calc(var(--start, 0deg) + var(--deg, 0deg)) 360deg);
+        transition: background 0.1s linear;
+    }
+
+    .arc-thickness {
+        --arc-thickness: 22px;
+    }
+
+    @media (max-width: 480px) {
+        .arc-thickness {
+            --arc-thickness: 15px;
+        }
+    }
+}
+
 * {
     margin: 0px;
     padding: 0px;
+    box-sizing: border-box;
 }
 
 html,
@@ -27,6 +55,14 @@ body {
     overscroll-behavior: none;
 }
 
+/* .loading-screen, */
+#boostTimerContainer,
+.start-screen,
+.coins-collect-screen
+{
+    display: none;
+}
+
 .webgl {
     position: fixed;
     top: 0px;
@@ -35,6 +71,18 @@ body {
     height: 100%;
     outline: none;
     touch-action: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+@media (max-width: 392px) {
+
+    .confirm-screen-content,
+    .coins-collect-screen-content {
+        width: 325px;
+    }
 }
 
 .health-bar {
@@ -119,43 +167,9 @@ body {
     transition: width 0.4s;
 }
 
-#boostTimerContainer {
-    position: absolute;
-    top: 4%;
-    left: 1%;
-    display: none;
-    width: clamp(40px, 10vw, 80px);
-    height: auto;
-}
-
-.boost-timer-svg {
-    width: 100%;
-    height: auto;
-}
-
-circle {
-    fill: none;
-    stroke-width: 12;
-    transform: rotate(-90deg);
-    transform-origin: 50% 50%;
-}
-
-.bg-ring {
-    stroke: black;
-}
-
-.progress-ring {
-    stroke: white;
-    stroke-linecap: round;
-    stroke-dasharray: 314.16;
-    stroke-dashoffset: 314.16;
-    transition: stroke-dashoffset 0.05s linear;
-}
-
-.inner-circle {
-    fill: rgb(17, 17, 17);
-    stroke: none;
-}
+.segment {
+  transition: opacity 0.2s linear;
+} 
 
 #coinCounterContainer {
     position: absolute;
@@ -202,3 +216,4 @@ circle {
     opacity: 0;
     transform: scale(0.5);
 }
+

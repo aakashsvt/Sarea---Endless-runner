@@ -37,6 +37,7 @@ export default class Car {
         this.elapsedTime = 0
         this.uiManager = new UIManager()
         this.chargingBar = this.uiManager.chargingBar
+        this.audioManager = this.experience.audioManager
         this.setModel()
         this.registerEvents()
     }
@@ -69,10 +70,21 @@ export default class Car {
         })
     }
 
-    setInitialPosition() {
+    async setInitialPosition() {
         const offset = (this.laneIndex - (this.laneCount - 1) / 2) * this.laneWidth
         this.model.position.set(offset, -0.03, -1.5)
+
+        // Ensure user has interacted before this point
+        // await this.audioManager.create('bgMusic', {
+        //     url: '/sounds/engine-sound.mp3',
+        //     type: 'global',
+        //     volume: 0.5,
+        //     loop: true
+        // });
+
+        // this.audioManager.play('bgMusic');
     }
+
 
     registerEvents() {
         this.eventEmitter.on('left', () => this.moveLeft())
@@ -160,7 +172,7 @@ export default class Car {
 
     update() {
         if (this.isDead) return
-
+        
         const delta = this.time.delta * 0.001
         this.elapsedTime += delta
 

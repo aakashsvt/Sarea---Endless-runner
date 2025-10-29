@@ -1,4 +1,3 @@
-import * as THREE from 'three'
 import Experience from '../Experience.js'
 import InputHandler from '../Systems/InputHandler.js'
 import Environment from './Environment.js'
@@ -9,7 +8,6 @@ import CollectableFactory from './Collectables/CollectableFactory.js'
 import CollectableManager from './Managers/CollectableManager.js'
 import ObstacleFactory from './Obstacles/ObstacleFactory.js'
 import SpawnManager from './Managers/SpawnManager.js'
-import UIManager from '../UI/UIManager.js'
 
 export default class World {
     constructor() {
@@ -20,9 +18,8 @@ export default class World {
         this.camera = this.experience.camera
         this.isGameOver = false
 
-        this.resources.on('ready', () => {
+        this.eventEmitter.on('gameStart', () => {
             this.inputHandler = new InputHandler()
-            this.uiManager = new UIManager()
             this.car = new Car()
             this.city = new City(this.car)
             this.environment = new Environment()
@@ -38,11 +35,8 @@ export default class World {
             // Unified spawn system
             this.spawnManager = new SpawnManager(this.car);
 
-            // ✅ Explicit type tags (no constructor name dependency)
             this.spawnManager.registerManager(this.obstacleManager, "obstacle");
             this.spawnManager.registerManager(this.collectableManager, "collectable");
-
-
             this.registerEvents()
         })
 
@@ -64,7 +58,6 @@ export default class World {
             this.camera.update(this.car.model.position)
             this.environment.update(this.car.model.position)
             this.spawnManager.update(this.experience.time.delta * 0.001)
-            this.uiManager.update()
         }
         if (this.city) {
             this.city.update()

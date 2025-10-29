@@ -19,9 +19,9 @@ export default {
     },
 
     car: {
-        speed: 10,
-        acceleration: 0.095,
-        maxSpeed: 20,
+        speed: 12.9,
+        acceleration: 0.12,
+        maxSpeed: 25,
         wheelRadius: 0.2,
         scale: 0.065,
         startCharge: 65,

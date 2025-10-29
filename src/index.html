@@ -9,35 +9,249 @@
 </head>
 
 <body>
-    <div class="parent w-full h-full flex items-center justify-center">
+    <div class="relative parent w-full h-full flex items-center justify-center">
         <!-- Loading Screen -->
-        <!-- <div class="loading-screen w-full h-full bg-[#060D20] z-200 flex items-center justify-center">
-            <img src="/textures/Images/background-img.png" alt="logo" class="absolute top-0 left-0 w-full h-full object-cover object-center opacity-50">
-        </div> -->
+        <div
+            class="loading-screen relative w-full h-full bg-[#060D20] flex items-center justify-center overflow-hidden z-200">
+            <img src="/textures/Images/background-img.png" alt="background"
+                class="absolute top-0 left-0 w-full h-full object-cover object-center opacity-50">
+            <!--  Loading Bar-->
+            <div class="relative w-[314px] h-[314px] md:w-[660px] md:h-[660px]">
+                <!-- loading text area -->
+                <div
+                    class="lower-content-loading absolute top-[90%] left-[50%] transform -translate-x-[50%] -translate-y-[50%] flex flex-col items-center justify-center gap-0">
+                    <div
+                        class="loading-percentage-text text-blue-500 font-[Koulen] font-normal uppercase text-[30px] md:text-[64.66px]">
+                        0%</div>
+                    <div
+                        class="loading-text text-white font-[Koulen] font-normal uppercase text-[30px] md:text-[64.66px]">
+                        Loading...</div>
+                </div>
+
+                <!-- Grey border -->
+                <div class="absolute inset-0 rounded-full border-[0.78px] border-white rotate-[-145deg]"
+                    style="mask:conic-gradient(black 0deg 292deg,transparent 292deg 360deg);-webkit-mask:conic-gradient(black 0deg 292deg,transparent 292deg 360deg);">
+                </div>
+
+                <!-- Track -->
+                <!-- Background arc -->
+                <div class="absolute inset-0 rounded-full rotate-[-145deg] arc-mask arc-thickness">
+                    <div class="absolute inset-0 rounded-full arc-bg"></div>
+                </div>
+
+                <!-- Progress arc -->
+                <div class="absolute inset-0 rounded-full rotate-[-145deg] arc-mask arc-thickness">
+                    <div class="absolute inset-0 rounded-full progress-arc"></div>
+                </div>
+
+
+                <!-- Logo -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-2">
+                    <img src="/textures/Images/logo.png" alt="logo"
+                        class="logo-laoding w-[207px] h-[69px] md:w-[436px] md:h-[146px]">
+                </div>
+            </div>
+        </div>
 
         <!-- Start Screen -->
+
         <div class="start-screen w-full h-full bg-[#060D20] z-200 flex">
             <img src="/textures/Images/background-img.png" alt="logo"
                 class="absolute top-0 left-0 w-full h-full object-cover object-center opacity-50">
             <div
-                class="logo-text font-[Komikazoom] absolute top-[50%] md:top-[43%] left-1/2 -translate-x-1/2 -translate-y-1/2 font-normal text-[115px] md:text-[241px] text-center text-[#FFFFFF] z-201">
+                class="logo-text font-[Komikazoom] absolute top-[50%] md:top-[43%] left-1/2 -translate-x-1/2 -translate-y-1/2 font-normal text-[115px] md:text-[241px] text-center text-[#FFFFFF] z-200">
                 SAREA
             </div>
 
             <button
-                class="start-btn absolute bottom-[10%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-201 w-[202px] h-[50px] md:w-[426px] md:h-[106px] bg-[#1B162A] border border-[#FFFFFF] rounded-[6px] shadow-[0px_3.8px_0px_0px_#FFFFFF47] md:shadow-[0px_8px_0px_0px_#FFFFFF47] flex items-center justify-center">
+                class="start-btn absolute bottom-[10%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-200 w-[202px] h-[50px] md:w-[426px] md:h-[106px] bg-[#1B162A] border border-[#FFFFFF] rounded-[6px] shadow-[0px_3.8px_0px_0px_#FFFFFF47] md:shadow-[0px_8px_0px_0px_#FFFFFF47] flex items-center justify-center">
                 <div
                     class="btn-img w-[188px] h-[40px] md:w-[396px] md:h-[86px] bg-[url('/textures/Images/button-bg.png')] bg-no-repeat bg-center bg-cover flex items-center justify-center">
                     <div
                         class="start-btn-text font-[Koulen] font-normal text-[39px] md:text-[82.48px] text-center text-[#142340]">
-                        START</div>
+                        START
+                    </div>
                 </div>
             </button>
 
-            <button class="flex items-center justify-center absolute top-[4%] right-[4%] md:top-[2.5%] md:right-[1.9%] bg-[#1B162A] border-[0.48px] border-white rounded-[2.86px] shadow-[0px_3.81px_0px_0px_#FFFFFF47] w-[42px] h-[42px] md:bg-[#1B162A] md:border-white md:rounded-[6px] md:shadow-[0px_8px_0px_0px_#FFFFFF47] md:w-[90px] md:h-[90px] z-201">
+            <button
+                class="cart-btn-start flex items-center justify-center absolute top-[4%] right-[4%] md:top-[2.5%] md:right-[1.9%] bg-[#1B162A] border-[0.48px] border-white rounded-[2.86px] shadow-[0px_3.81px_0px_0px_#FFFFFF47] w-[42px] h-[42px] md:bg-[#1B162A] md:border-white md:rounded-[6px] md:shadow-[0px_8px_0px_0px_#FFFFFF47] md:w-[90px] md:h-[90px] z-200">
                 <img src="/textures/Images/cart.png" alt="cart-btn" class="md:w-[53px] md:h-[51px] w-[25px] h-[24px]">
             </button>
+
+            <div
+                class="coins-ui-start flex items-center justify-around absolute top-[4%] left-[4%] md:left-auto md:top-[2.5%] md:right-[19%] lg:right-[16%] xl:right-[10%] w-[133px] h-[43px] md:w-[280px] md:h-[90px] bg-[#1B162A] border border-white rounded-[2.86px] md:rounded-[6px] z-200">
+                <img src="/textures/Images/dhiram.png" alt="cart-btn" class="md:w-[55px] md:h-[58px] w-[26px] h-[27px]">
+                <div class="coins-text font-[Koulen] font-normal text-[27px] md:text-[57px] text-center uppercase text-[#FFFFFF]">9456</div>
+            </div>
         </div>
+
+        <!-- Pause Screen -->
+
+        <!-- <div class="pause-screen w-full h-full backdrop-blur-[11.4px] bg-[#0000007d] z-200 flex flex-col gap-6.5 items-center justify-center">
+            <button
+                class="resume-btn z-200 w-[202px] h-[50px] md:w-[426px] md:h-[106px] bg-[#1B162A] border border-[#FFFFFF] rounded-[6px] shadow-[0px_3.8px_0px_0px_#FFFFFF47] md:shadow-[0px_8px_0px_0px_#FFFFFF47] flex items-center justify-center">
+                <div
+                    class="btn-img w-[188px] h-[40px] md:w-[396px] md:h-[86px] bg-[url('/textures/Images/button-bg-1.png')] bg-no-repeat bg-center bg-cover flex items-center justify-center">
+                    <div
+                        class="start-btn-text font-[Koulen] font-normal text-[39px] md:text-[82.48px] text-center text-[#142340]">
+                        RESUME</div>
+                </div>
+            </button>
+            <button
+                class="home-btn z-200 w-[202px] h-[50px] md:w-[426px] md:h-[106px] bg-[#1B162A] border border-[#FFFFFF] rounded-[6px] shadow-[0px_3.8px_0px_0px_#FFFFFF47] md:shadow-[0px_8px_0px_0px_#FFFFFF47] flex items-center justify-center">
+                <div
+                    class="btn-img w-[188px] h-[40px] md:w-[396px] md:h-[86px] bg-[url('/textures/Images/button-bg.png')] bg-no-repeat bg-center bg-cover flex items-center justify-center">
+                    <div
+                        class="start-btn-text font-[Koulen] font-normal text-[39px] md:text-[82.48px] text-center text-[#142340]">
+                        HOME</div>
+                </div>
+            </button>
+        </div> -->
+
+        <!-- Confirm purchase screen -->
+
+        <!-- <div class="confirm-screen w-full h-full backdrop-blur-[11.4px] bg-[#0000007d] z-200 flex items-center justify-center">
+            <div class="confirm-screen-content flex flex-col gap-7 lg:gap-12 w-[390px] h-[275px] md:w-[553px] md:h-[370px] lg:w-[989px] lg:h-[375px] border-[2.89px] border-white bg-[#0E1A30]">
+                <div class="top-section flex flex-col items-center justify-center gap-8">
+                    <button
+                        class="shop-back-btn bg-white w-[94px] h-[27px] md:w-[131px] md:h-[33px] lg:w-[164px] lg:h-[47px] flex items-center justify-evenly align-middle self-start border border-[#FFFFFF]">
+                        <img src="/textures/Images/back-btn-img.png" alt="back-btn" class="w-[18px] h-[18px] md:w-[25px] md:h-[25px] lg:w-[32px] lg:h-[32px]">
+                        <div class="shop-back-btn-text font-[Koulen] text-[16.98px] md:text-[22.5px] lg:text-[29px] text-center font-normal">SHOP</div>
+                    </button>
+
+                    <div
+                        class="confirm-text-ques font-[Koulen] font-normal text-[22.84px] md:text-[31px] lg:text-[48px] text-center uppercase text-white">
+                        Are you sure want to buy this?
+                    </div>
+                </div>
+
+                <div class="bottom-section flex flex-col lg:flex-row md:gap-5.5 lg:gap-8.5 items-center justify-center gap-4">
+                    <button class="cancel-btn z-200 w-[202px] h-[50px] md:w-[282px] md:h-[70px] lg:w-[426px] lg:h-[106px] bg-[#1B162A] border border-[#FFFFFF] rounded-[6px] shadow-[0px_3.8px_0px_0px_#FFFFFF47] lg:shadow-[0px_8px_0px_0px_#FFFFFF47] flex items-center justify-center">
+                        <div class="btn-img w-[188px] h-[40px] md:w-[263px] md:h-[56px] lg:w-[396px] lg:h-[86px] bg-[url('/textures/Images/button-bg-1.png')] bg-no-repeat bg-center bg-cover flex items-center justify-center">
+                            <div class="cancel-btn-text font-[Koulen] font-normal text-[39px] md:text-[54px] lg:text-[82.48px] text-center text-[#142340]">
+                                CANCEL
+                            </div>
+                        </div>
+                    </button>
+
+                    <button class="yes-btn z-200 w-[202px] h-[50px] md:w-[282px] md:h-[70px] lg:w-[426px] lg:h-[106px] bg-[#1B162A] border border-[#FFFFFF] rounded-[6px] shadow-[0px_3.8px_0px_0px_#FFFFFF47] lg:shadow-[0px_8px_0px_0px_#FFFFFF47] flex items-center justify-center">
+                        <div class="btn-img w-[188px] h-[40px] md:w-[263px] md:h-[56px] lg:w-[396px] lg:h-[86px] bg-[url('/textures/Images/button-bg.png')] bg-no-repeat bg-center bg-cover flex items-center justify-center">
+                            <div class="yes-btn-text font-[Koulen] font-normal text-[39px] md:text-[54px] lg:text-[82.48px] text-center text-[#142340]">
+                                YES
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div> -->
+
+        <!-- Coins collect screen -->
+
+        <div
+            class="coins-collect-screen w-full h-full backdrop-blur-[11.4px] bg-[#0000007d] z-200 flex items-center justify-center">
+            <div
+                class="coins-collect-screen-content flex flex-col items-center justify-evenly w-[365px] h-[414px] md:w-[640px] md:h-[800px] lg:w-[989px] lg:h-[725px] border-[2.89px] border-white bg-[#0E1A30]">
+                <div
+                    class="top-section-coins font-[Koulen] font-normal text-[35px] md:text-[60px] lg:text-[75px] text-white flex items-center justify-center">
+                    COINS COLLECTED
+                </div>
+
+                <div class="middle-section-coins w-[142px] h-[142px] md:w-[300px] md:h-[300px] bg-[url('/textures/Images/rectangle41.png')] bg-no-repeat bg-center bg-cover">
+                    <div class="relative coin-middle-upper w-full h-[73%] flex items-center justify-center overflow-hidden">
+                        <img src="/textures/Images/vector-1.png" alt="" class="opacity-100 mix-blend-overlay">
+                        <img src="/textures/Images/dhiram.png" alt="coin" class="absolute w-[75px] h-[79px] md:w-[158px] md:h-[168px] ">
+                    </div>
+                    <div class="coin-middle-lower-coin-text w-full h-[27%] bg-[url('/textures/Images/rectangle-42.png')] bg-no-repeat bg-center bg-cover flex items-center justify-center font-[Koulen] font-normal text-[28px] md:text-[60px] text-center text-white">
+                        9456
+                    </div>
+                </div>
+
+
+                <div class="bottom-section-coins flex flex-col md:flex-col lg:flex-row items-center justify-center gap-4 md:gap-8">
+                    <button
+                        class="home-btn-coins z-200 w-[202px] h-[50px] md:w-[426px] md:h-[106px] bg-[#1B162A] border border-[#FFFFFF] rounded-[6px] shadow-[0px_3.8px_0px_0px_#FFFFFF47] md:shadow-[0px_8px_0px_0px_#FFFFFF47] flex items-center justify-center">
+                        <div
+                            class="btn-img w-[188px] h-[40px] md:w-[396px] md:h-[86px] bg-[url('/textures/Images/button-bg-1.png')] bg-no-repeat bg-center bg-cover flex items-center justify-center">
+                            <div
+                                class="start-btn-text font-[Koulen] font-normal text-[39px] md:text-[60px] lg:text-[82.48px] text-center text-[#142340]">
+                                HOME
+                            </div>
+                        </div>
+                    </button>
+                    <button
+                        class="play-again-btn-coins z-200 w-[202px] h-[50px] md:w-[426px] md:h-[106px] bg-[#1B162A] border border-[#FFFFFF] rounded-[6px] shadow-[0px_3.8px_0px_0px_#FFFFFF47] md:shadow-[0px_8px_0px_0px_#FFFFFF47] flex items-center justify-center">
+                        <div
+                            class="btn-img w-[188px] h-[40px] md:w-[396px] md:h-[86px] bg-[url('/textures/Images/button-bg.png')] bg-no-repeat bg-center bg-cover flex items-center justify-center">
+                            <div
+                                class="start-btn-text font-[Koulen] font-normal text-[39px] md:text-[60px] lg:text-[82.48px] text-center text-[#142340]">
+                                PLAY AGAIN
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Software boost -->
+        <div id="boostTimerContainer"
+            class="display-none absolute top-[90%] left-[5%] lg:top-[2%] lg:left-[5%] overflow-hidden flex items-center bg-[#418BF8] w-[160px] h-[42px] md:w-[238px] md:h-[63px] lg:w-[335px] lg:h-[90px] lg:shadow-[0px_8px_0px_0px_#FFFFFF47] md:shadow-[0px_5.69px_0px_0px_#FFFFFF47] shadow-[0px_3.81px_0px_0px_#FFFFFF47]  border-white border-[0.48px] rounded-[2.86px] md:rounded-[6px] z-300">
+            <div
+                class="boost-icon w-[26%] h-full bg-[#1B162A] flex items-center justify-center border-white border-[0.48px] rounded-[2.86px] md:rounded-[4px] lg:rounded-[6px]">
+                <img src="/textures/Images/wrench-icon.png" alt="" class="w-[23px] md:w-[34px] lg:w-[49px]">
+            </div>
+            <div class="boost-bar flex items-center justify-evenly bg-[#418BF8] w-[74%] h-full">
+                <div
+                    class="segment w-[7.1px] h-[32px] md:w-[10px] md:h-[48px] lg:w-[15px] lg:h-[68px] bg-white rounded-md">
+                </div>
+                <div
+                    class="segment w-[7.1px] h-[32px] md:w-[10px] md:h-[48px] lg:w-[15px] lg:h-[68px] bg-white rounded-md">
+                </div>
+                <div
+                    class="segment w-[7.1px] h-[32px] md:w-[10px] md:h-[48px] lg:w-[15px] lg:h-[68px] bg-white rounded-md">
+                </div>
+                <div
+                    class="segment w-[7.1px] h-[32px] md:w-[10px] md:h-[48px] lg:w-[15px] lg:h-[68px] bg-white rounded-md">
+                </div>
+                <div
+                    class="segment w-[7.1px] h-[32px] md:w-[10px] md:h-[48px] lg:w-[15px] lg:h-[68px] bg-white rounded-md">
+                </div>
+                <div
+                    class="segment w-[7.1px] h-[32px] md:w-[10px] md:h-[48px] lg:w-[15px] lg:h-[68px] bg-white rounded-md">
+                </div>
+                <div
+                    class="segment w-[7.1px] h-[32px] md:w-[10px] md:h-[48px] lg:w-[15px] lg:h-[68px] bg-white rounded-md">
+                </div>
+                <div
+                    class="segment w-[7.1px] h-[32px] md:w-[10px] md:h-[48px] lg:w-[15px] lg:h-[68px] bg-white rounded-md">
+                </div>
+                <div
+                    class="segment w-[7.1px] h-[32px] md:w-[10px] md:h-[48px] lg:w-[15px] lg:h-[68px] bg-white rounded-md">
+                </div>
+                <div
+                    class="segment w-[7.1px] h-[32px] md:w-[10px] md:h-[48px] lg:w-[15px] lg:h-[68px] bg-white rounded-md">
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Bar -->
+        <!-- <div
+            class="relative w-[750px] h-[34px] bg-[url('/textures/Images/charge-bar-bg.png')] bg-cover bg-no-repeat rounded-[6px] overflow-hidden z-200">
+
+            <div
+                class="absolute top-1/2 left-2 h-[70%] w-full -translate-y-1/2 bg-[url('/textures/Images/current-max-bg.png')] bg-cover bg-no-repeat bg-left rounded-[6px]">
+            </div>
+
+            <div
+                class="absolute top-1/2 left-2 h-[70%] w-[27%] -translate-y-1/2 bg-[url('/textures/Images/current-charge-bg.png')] bg-cover bg-no-repeat bg-left z-10">
+            </div>
+
+            <div class="absolute inset-0 flex items-center justify-between px-6 font-[Koulen] text-white text-[18px]">
+                <span class="text-[#101010]">CURRENT CHARGE - 27</span>
+                <span class="text-white">CURRENT MAXIMUM CAPACITY - 100</span>
+            </div>
+        </div> -->
+
     </div>
     <canvas class="webgl"></canvas>
     <script type="module" src="./script.js"></script>

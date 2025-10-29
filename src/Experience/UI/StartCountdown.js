@@ -13,10 +13,9 @@ export default class StartCountdown {
         this.createHTML()
         this.hide()
 
-        this.eventEmitter.on("startGameCountdown", () => {
+        this.eventEmitter.on("gameStart", () => {
             this.start()
         })
-        this.eventEmitter.trigger("startGameCountdown")
     }
 
     createHTML() {
@@ -43,11 +42,11 @@ export default class StartCountdown {
         this.elapsed += this.time.delta / 1000
         const t = Math.floor(this.elapsed)
         
-        // if (t < 1) this.updateText(3)
-        // else if (t < 2) this.updateText(2)
-        // else if (t < 3) this.updateText(1)
-        // else if (t < 4) this.updateText("Go!")
-        // else this.stop()
+        if (t < 1) this.updateText(3)
+        else if (t < 2) this.updateText(2)
+        else if (t < 3) this.updateText(1)
+        else if (t < 4) this.updateText("Go!")
+        else this.stop()
     }
 
     updateText(value) {
