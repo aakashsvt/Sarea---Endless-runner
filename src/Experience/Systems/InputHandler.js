@@ -4,11 +4,9 @@ export default class InputHandler {
     constructor() {
         this.experience = new Experience()
         this.eventEmitter = this.experience.eventEmitter
-
         this.touchStartX = 0
         this.touchEndX = 0
         this.threshold = 50
-
         this.init()
     }
 
@@ -17,10 +15,10 @@ export default class InputHandler {
         window.addEventListener("keydown", (e) => {
             switch (e.code) {
                 case "ArrowLeft":
-                    this.eventEmitter.trigger("left")
+                    this.eventEmitter.trigger("left"); 
                     break
                 case "ArrowRight":
-                    this.eventEmitter.trigger("right")
+                    this.eventEmitter.trigger("right");
                     break
             }
         })
@@ -43,8 +41,10 @@ export default class InputHandler {
         if (Math.abs(diffX) > this.threshold) {
             if (diffX > 0) {
                 this.eventEmitter.trigger("right")
+                
             } else {
                 this.eventEmitter.trigger("left")
+                
             }
         }
     }

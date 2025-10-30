@@ -16,30 +16,36 @@ export default class World {
         this.scene = this.experience.scene
         this.resources = this.experience.resources
         this.camera = this.experience.camera
+
         this.isGameOver = false
 
         this.eventEmitter.on('gameStart', () => {
-            this.inputHandler = new InputHandler()
-            this.car = new Car()
-            this.city = new City(this.car)
-            this.environment = new Environment()
-
-            // Factories
-            this.obstacleFactory = new ObstacleFactory();
-            this.collectableFactory = new CollectableFactory();
-
-            // Managers
-            this.obstacleManager = new ObstacleManager(this.obstacleFactory);
-            this.collectableManager = new CollectableManager(this.collectableFactory, this.car);
-
-            // Unified spawn system
-            this.spawnManager = new SpawnManager(this.car);
-
-            this.spawnManager.registerManager(this.obstacleManager, "obstacle");
-            this.spawnManager.registerManager(this.collectableManager, "collectable");
-            this.registerEvents()
+            // Before starting a new game, clear the previous one
+            this.clearWorld()
+            this.initWorld()
         })
+    }
 
+    initWorld() {
+        this.isGameOver = false
+        this.car = new Car()
+        this.city = new City(this.car)
+        this.environment = new Environment()
+
+        // Factories
+        this.obstacleFactory = new ObstacleFactory()
+        this.collectableFactory = new CollectableFactory()
+
+        // Managers
+        this.obstacleManager = new ObstacleManager(this.obstacleFactory)
+        this.collectableManager = new CollectableManager(this.collectableFactory, this.car)
+
+        // Unified spawn system
+        this.spawnManager = new SpawnManager(this.car)
+        this.spawnManager.registerManager(this.obstacleManager, 'obstacle')
+        this.spawnManager.registerManager(this.collectableManager, 'collectable')
+
+        this.registerEvents()
     }
 
     registerEvents() {
@@ -48,17 +54,67 @@ export default class World {
 
     gameOver() {
         this.isGameOver = true
-        this.eventEmitter.off('gameOver', this.gameOver)
+    }
+
+    /**
+     * Cleans up all game objects, meshes, and memory before restarting.
+     */
+    clearWorld() {
+        // Remove all objects from the scene
+        this.scene.traverse((child) => {
+            if (child.isMesh) {
+                if (child.geometry) child.geometry.dispose()
+                if (child.material) {
+                    if (Array.isArray(child.material)) {
+                        child.material.forEach((mat) => mat.dispose())
+                    } else {
+                        child.material.dispose()
+                    }
+                }
+            }
+        })
+
+        while (this.scene.children.length > 0) {
+            this.scene.remove(this.scene.children[0])
+        }
+
+        // Explicitly remove event listeners to prevent duplicates
+        if (this.inputHandler) {
+            this.eventEmitter.off('left')
+            this.eventEmitter.off('right')
+            this.eventEmitter.off('chargePickup')
+            this.eventEmitter.off('obstacleCollision')
+            this.eventEmitter.off('softwareBoostPickup')
+            this.eventEmitter.off('gameOver')
+        }
+
+        // Dispose and nullify all game objects
+        const disposables = [
+            'inputHandler', 'car', 'city', 'environment',
+            'obstacleFactory', 'collectableFactory',
+            'obstacleManager', 'collectableManager', 'spawnManager'
+        ]
+
+        disposables.forEach((key) => {
+            if (this[key]) {
+                if (typeof this[key].dispose === 'function') {
+                    this[key].dispose()
+                }
+                this[key] = null
+            }
+        })
     }
 
     update() {
         if (this.isGameOver) return
+
         if (this.car) {
             this.car.update()
             this.camera.update(this.car.model.position)
             this.environment.update(this.car.model.position)
             this.spawnManager.update(this.experience.time.delta * 0.001)
         }
+
         if (this.city) {
             this.city.update()
         }

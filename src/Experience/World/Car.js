@@ -9,6 +9,7 @@ export default class Car {
     constructor() {
         this.experience = new Experience()
         this.eventEmitter = this.experience.eventEmitter
+        this.audioManager = this.experience.audioManager
         this.scene = this.experience.scene
         this.resources = this.experience.resources
         this.camera = this.experience.camera
@@ -53,7 +54,7 @@ export default class Car {
         this.model.scale.set(GameConfig.car.scale, GameConfig.car.scale, GameConfig.car.scale)
         this.model.rotation.y = Math.PI
         this.scene.add(this.model)
-
+        
         this.wheels = {}
         this.model.traverse((child) => {
             if (child instanceof THREE.Mesh) {
@@ -70,19 +71,9 @@ export default class Car {
         })
     }
 
-    async setInitialPosition() {
+    setInitialPosition() {
         const offset = (this.laneIndex - (this.laneCount - 1) / 2) * this.laneWidth
         this.model.position.set(offset, -0.03, -1.5)
-
-        // Ensure user has interacted before this point
-        // await this.audioManager.create('bgMusic', {
-        //     url: '/sounds/engine-sound.mp3',
-        //     type: 'global',
-        //     volume: 0.5,
-        //     loop: true
-        // });
-
-        // this.audioManager.play('bgMusic');
     }
 
 
@@ -111,8 +102,10 @@ export default class Car {
     decreaseCharge(amount) {
         this.charge = Math.max(0, this.charge - amount)
         this.chargingBar.updateCharge(this.charge)
-        if (this.charge <= 0 && !this.isDead)
+        if (this.charge <= 0 && !this.isDead) {
             this.eventEmitter.trigger('gameOver')
+            console.log('Car is dead');
+        }
     }
 
     increaseCharge(amount) {
@@ -136,6 +129,7 @@ export default class Car {
         if (this.laneIndex > 0) {
             this.laneIndex--
             this.updatePosition()
+            
         }
     }
 
@@ -165,14 +159,15 @@ export default class Car {
 
     gameOver() {
         console.log('Game Over')
-        this.isDead = true
         this.eventEmitter.off('left')
         this.eventEmitter.off('right')
+        this.eventEmitter.off('chargePickup')
+        this.eventEmitter.off('obstacleCollision')
+        this.eventEmitter.off('softwareBoostPickup')
+        this.isDead = true
     }
 
     update() {
-        if (this.isDead) return
-        
         const delta = this.time.delta * 0.001
         this.elapsedTime += delta
 

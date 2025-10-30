@@ -82,7 +82,9 @@
             <div
                 class="coins-ui-start flex items-center justify-around absolute top-[4%] left-[4%] md:left-auto md:top-[2.5%] md:right-[19%] lg:right-[16%] xl:right-[10%] w-[133px] h-[43px] md:w-[280px] md:h-[90px] bg-[#1B162A] border border-white rounded-[2.86px] md:rounded-[6px] z-200">
                 <img src="/textures/Images/dhiram.png" alt="cart-btn" class="md:w-[55px] md:h-[58px] w-[26px] h-[27px]">
-                <div class="coins-text font-[Koulen] font-normal text-[27px] md:text-[57px] text-center uppercase text-[#FFFFFF]">9456</div>
+                <div
+                    class="coins-text font-[Koulen] font-normal text-[27px] md:text-[57px] text-center uppercase text-[#FFFFFF]">
+                    9456</div>
             </div>
         </div>
 
@@ -157,18 +159,23 @@
                     COINS COLLECTED
                 </div>
 
-                <div class="middle-section-coins w-[142px] h-[142px] md:w-[300px] md:h-[300px] bg-[url('/textures/Images/rectangle41.png')] bg-no-repeat bg-center bg-cover">
-                    <div class="relative coin-middle-upper w-full h-[73%] flex items-center justify-center overflow-hidden">
+                <div
+                    class="middle-section-coins w-[142px] h-[142px] md:w-[300px] md:h-[300px] bg-[url('/textures/Images/rectangle41.png')] bg-no-repeat bg-center bg-cover">
+                    <div
+                        class="relative coin-middle-upper w-full h-[73%] flex items-center justify-center overflow-hidden">
                         <img src="/textures/Images/vector-1.png" alt="" class="opacity-100 mix-blend-overlay">
-                        <img src="/textures/Images/dhiram.png" alt="coin" class="absolute w-[75px] h-[79px] md:w-[158px] md:h-[168px] ">
+                        <img src="/textures/Images/dhiram.png" alt="coin"
+                            class="absolute w-[75px] h-[79px] md:w-[158px] md:h-[168px] ">
                     </div>
-                    <div class="coin-middle-lower-coin-text w-full h-[27%] bg-[url('/textures/Images/rectangle-42.png')] bg-no-repeat bg-center bg-cover flex items-center justify-center font-[Koulen] font-normal text-[28px] md:text-[60px] text-center text-white">
+                    <div
+                        class="coin-middle-lower-coin-text w-full h-[27%] bg-[url('/textures/Images/rectangle-42.png')] bg-no-repeat bg-center bg-cover flex items-center justify-center font-[Koulen] font-normal text-[28px] md:text-[60px] text-center text-white">
                         9456
                     </div>
                 </div>
 
 
-                <div class="bottom-section-coins flex flex-col md:flex-col lg:flex-row items-center justify-center gap-4 md:gap-8">
+                <div
+                    class="bottom-section-coins flex flex-col md:flex-col lg:flex-row items-center justify-center gap-4 md:gap-8">
                     <button
                         class="home-btn-coins z-200 w-[202px] h-[50px] md:w-[426px] md:h-[106px] bg-[#1B162A] border border-[#FFFFFF] rounded-[6px] shadow-[0px_3.8px_0px_0px_#FFFFFF47] md:shadow-[0px_8px_0px_0px_#FFFFFF47] flex items-center justify-center">
                         <div
@@ -195,7 +202,7 @@
 
         <!-- Software boost -->
         <div id="boostTimerContainer"
-            class="display-none absolute top-[90%] left-[5%] lg:top-[2%] lg:left-[5%] overflow-hidden flex items-center bg-[#418BF8] w-[160px] h-[42px] md:w-[238px] md:h-[63px] lg:w-[335px] lg:h-[90px] lg:shadow-[0px_8px_0px_0px_#FFFFFF47] md:shadow-[0px_5.69px_0px_0px_#FFFFFF47] shadow-[0px_3.81px_0px_0px_#FFFFFF47]  border-white border-[0.48px] rounded-[2.86px] md:rounded-[6px] z-300">
+            class="hidden absolute bottom-[10%] md:bottom-[3%] left-[5%] overflow-hidden items-center bg-[#418BF8] w-[160px] h-[42px] md:w-[238px] md:h-[63px] lg:w-[335px] lg:h-[90px] lg:shadow-[0px_8px_0px_0px_#FFFFFF47] md:shadow-[0px_5.69px_0px_0px_#FFFFFF47] shadow-[0px_3.81px_0px_0px_#FFFFFF47]  border-white border-[0.48px] rounded-[2.86px] md:rounded-[6px] z-300">
             <div
                 class="boost-icon w-[26%] h-full bg-[#1B162A] flex items-center justify-center border-white border-[0.48px] rounded-[2.86px] md:rounded-[4px] lg:rounded-[6px]">
                 <img src="/textures/Images/wrench-icon.png" alt="" class="w-[23px] md:w-[34px] lg:w-[49px]">
@@ -235,23 +242,33 @@
         </div>
 
         <!-- Health Bar -->
-        <!-- <div
-            class="relative w-[750px] h-[34px] bg-[url('/textures/Images/charge-bar-bg.png')] bg-cover bg-no-repeat rounded-[6px] overflow-hidden z-200">
+        <div
+            class="energy-bar absolute top-[8%] md:top-[4%] left-[50%] translate-x-[-50%] w-[400px] h-[18px] md:w-[750px] md:h-[34px] bg-black border border-white rounded-[6px] flex items-center justify-center z-200">
+            <div class="wrapper w-[98%] h-full relative flex items-center justify-center">
 
-            <div
-                class="absolute top-1/2 left-2 h-[70%] w-full -translate-y-1/2 bg-[url('/textures/Images/current-max-bg.png')] bg-cover bg-no-repeat bg-left rounded-[6px]">
+                <!-- Blue layer (max capacity) -->
+                <div
+                    class="current-max-mask absolute left-0 w-full h-[60%] overflow-hidden flex items-center justify-center">
+                    <div
+                        class="current-max absolute left-0 top-0 w-full h-full bg-[#418BF8] flex items-center justify-center">
+                        <span
+                            class="current-max-text translate-y-[0.5px] md:translate-y-px text-[#ffffff] font-[Koulen] font-normal text-[8.97px] md:text-[16.77px] uppercase">
+                            CURRENT MAXIMUM CAPACITY - 100
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Green layer (current charge) -->
+                <div
+                    class="current-charge absolute left-0 w-[27%] h-[60%] bg-[#CFFA52] flex items-center justify-center">
+                    <span
+                        class="current-charge-text translate-y-[0.5px] md:translate-y-px text-[#3F3F3F] font-[Koulen] font-normal text-[8.97px] md:text-[16.77px] uppercase">
+                        CURRENT CHARGE - 27
+                    </span>
+                </div>
+
             </div>
-
-            <div
-                class="absolute top-1/2 left-2 h-[70%] w-[27%] -translate-y-1/2 bg-[url('/textures/Images/current-charge-bg.png')] bg-cover bg-no-repeat bg-left z-10">
-            </div>
-
-            <div class="absolute inset-0 flex items-center justify-between px-6 font-[Koulen] text-white text-[18px]">
-                <span class="text-[#101010]">CURRENT CHARGE - 27</span>
-                <span class="text-white">CURRENT MAXIMUM CAPACITY - 100</span>
-            </div>
-        </div> -->
-
+        </div>
     </div>
     <canvas class="webgl"></canvas>
     <script type="module" src="./script.js"></script>

@@ -24,8 +24,10 @@ export default class CoinsCollectScreen {
     }
 
     show() {
-        if (this.coinsScreen)
+        console.log('CoinsCollectScreen show', this.coinsScreen);
+        if (this.coinsScreen){
             this.coinsScreen.style.display = "flex";
+        }
     }
 
     hide() {
@@ -40,10 +42,11 @@ export default class CoinsCollectScreen {
 
     registerEvents() {
         this.eventEmitter.on("gameOver", () => {
+            console.log('gameover from coins screen', this.eventEmitter);
             // this.setCoins(coinsCollected);
             setTimeout(() => {
                 this.show();
-            }, 2000);
+            }, 1000);
         });
 
         if (this.homeButton) {
@@ -56,7 +59,7 @@ export default class CoinsCollectScreen {
         if (this.playAgainButton) {
             this.playAgainButton.addEventListener("click", () => {
                 this.hide();
-                this.eventEmitter.trigger("startGame");
+                this.eventEmitter.trigger("gameStart");
             });
         }
     }

@@ -20,7 +20,7 @@ export default class Camera {
             this.instance.position.z
         )
     }
-
+    
     setInstance() {
         const fov = window.innerWidth < 500 ? 40 : 30 
 

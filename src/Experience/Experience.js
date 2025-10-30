@@ -1,5 +1,4 @@
 import * as THREE from 'three'
-
 import Debug from './Utils/Debug.js'
 import Sizes from './Utils/Sizes.js'
 import Time from './Utils/Time.js'
@@ -7,11 +6,11 @@ import Camera from './Camera.js'
 import Renderer from './Renderer.js'
 import World from './World/World.js'
 import Resources from './Utils/Resources.js'
-
 import sources from './sources.js'
 import EventEmitter from './Utils/EventEmitter.js'
 import AudioManager from './World/Managers/AudioManager.js'
 import UIManager from './UI/UIManager.js'
+import InputHandler from './Systems/InputHandler.js'
 
 let instance = null
 
@@ -37,11 +36,12 @@ export default class Experience {
         this.scene = new THREE.Scene()
         this.resources = new Resources(sources, this.eventEmitter)
         this.camera = new Camera()
-        this.audioManager = new AudioManager()
+        // this.audioManager = new AudioManager()
         this.uiManager = new UIManager()
+        this.inputHandler = new InputHandler()
         this.renderer = new Renderer()
         this.world = new World()
-
+        this.isPaused = false
         // Resize event
         this.sizes.on('resize', () => {
             this.resize()
@@ -59,6 +59,7 @@ export default class Experience {
     }
 
     update() {
+        if(this.isPaused) return
         this.camera.update()
         this.world.update()
         this.renderer.update()

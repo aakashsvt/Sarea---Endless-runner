@@ -7,6 +7,7 @@ export default class Coin {
 
     constructor(position) {
         this.experience = new Experience()
+        this.audioManager = this.experience.audioManager
         this.scene = this.experience.scene
         this.eventEmitter = this.experience.eventEmitter
         this.resources = this.experience.resources
@@ -38,7 +39,18 @@ export default class Coin {
     onCollision() {
         Coin.coinsCount++
         this.eventEmitter.trigger('coinCollected')
+        this.playAudio()
         this.model.visible = false
         this.active = false
+    }
+
+    async playAudio() {
+        await this.audioManager.create('chargerCollect', {
+            url: '/sounds/game-start.mp3',
+            type: 'global',
+            loop: false,
+            volume: 0.5,
+        })
+        this.audioManager.play('chargerCollect')
     }
 }

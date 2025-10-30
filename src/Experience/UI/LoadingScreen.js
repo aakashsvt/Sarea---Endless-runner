@@ -3,13 +3,15 @@ import Experience from "../Experience";
 export default class LoadingScreen {
     constructor() {
         this.experience = new Experience()
-        this.eventEmitter = this.experience.eventEmitter;
-        this.loadingScreen = document.querySelector(".loading-screen");
-        this.progressArc = null;
-        this.loadingText = null;
-        this.percentageText = null;
-        this.getUIElements();
-        this.registerEvents();
+        this.eventEmitter = this.experience.eventEmitter
+        this.audioManager = this.experience.audioManager
+        
+        this.loadingScreen = document.querySelector(".loading-screen")
+        this.progressArc = null
+        this.loadingText = null
+        this.percentageText = null
+        this.getUIElements()
+        this.registerEvents()
     }
 
     getUIElements() {
@@ -35,7 +37,7 @@ export default class LoadingScreen {
     setProgress(loaded, total) {
         if (total === 0) return;
         const percentage = Math.min((loaded / total) * 100, 100);
-        const degree = (292 * percentage) / 100; 
+        const degree = (292 * percentage) / 100;
 
         this.updateProgressArc(degree);
         this.updateText(percentage);
@@ -43,7 +45,8 @@ export default class LoadingScreen {
         if (percentage >= 100) {
             setTimeout(() => {
                 this.hide();
-                this.eventEmitter.trigger("loadingCompleted");
+                this.eventEmitter.trigger("loadingCompleted")
+                this.onLoadingComplete()
             }, 1000);
         }
     }
@@ -56,5 +59,15 @@ export default class LoadingScreen {
     updateText(percentage) {
         if (this.percentageText)
             this.percentageText.textContent = `${Math.floor(percentage)}%`;
+    }
+
+    async onLoadingComplete() {
+        await this.audioManager.create('bgMusic', {
+            url: '/sounds/bg-music.mp3',
+            type: 'global',
+            loop: true,
+            volume: 0.1,
+        })
+        this.audioManager.play('bgMusic')
     }
 }
