@@ -35,9 +35,10 @@ export default class LoadingScreen {
     }
 
     setProgress(loaded, total) {
+        const angle = 292
         if (total === 0) return;
         const percentage = Math.min((loaded / total) * 100, 100);
-        const degree = (292 * percentage) / 100;
+        const degree = (angle * percentage) / 100;
 
         this.updateProgressArc(degree);
         this.updateText(percentage);
@@ -46,7 +47,8 @@ export default class LoadingScreen {
             setTimeout(() => {
                 this.hide();
                 this.eventEmitter.trigger("loadingCompleted")
-                this.onLoadingComplete()
+                this.eventEmitter.trigger("gameStart")
+                // this.onLoadingComplete()
             }, 1000);
         }
     }

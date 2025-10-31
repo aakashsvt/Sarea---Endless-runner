@@ -54,7 +54,6 @@
         </div>
 
         <!-- Start Screen -->
-
         <div class="start-screen w-full h-full bg-[#060D20] z-200 flex">
             <img src="/textures/Images/background-img.png" alt="logo"
                 class="absolute top-0 left-0 w-full h-full object-cover object-center opacity-50">
@@ -80,11 +79,12 @@
             </button>
 
             <div
-                class="coins-ui-start flex items-center justify-around absolute top-[4%] left-[4%] md:left-auto md:top-[2.5%] md:right-[19%] lg:right-[16%] xl:right-[10%] w-[133px] h-[43px] md:w-[280px] md:h-[90px] bg-[#1B162A] border border-white rounded-[2.86px] md:rounded-[6px] z-200">
-                <img src="/textures/Images/dhiram.png" alt="cart-btn" class="md:w-[55px] md:h-[58px] w-[26px] h-[27px]">
+                class="coins-ui-start flex items-center justify-around absolute top-[4%] left-[4%] md:left-auto md:top-[2.5%] md:right-[19%] lg:right-[16%] xl:right-[10%] w-[133px] h-[43px] md:w-[199px] md:h-[63px] lg:w-[280px] lg:h-[90px] bg-[#1B162A] border border-white rounded-[2.86px] md:rounded-[6px] z-200">
+                <img src="/textures/Images/dhiram.png" alt="cart-btn" class="lg:w-[55px] lg:h-[58px] md:w-[39px] md:h-[41px] w-[26px] h-[27px]">
                 <div
-                    class="coins-text font-[Koulen] font-normal text-[27px] md:text-[57px] text-center uppercase text-[#FFFFFF]">
-                    9456</div>
+                    class="coins-text font-[Koulen] font-normal text-[27px] md:text-[40px] lg:text-[57px] text-center uppercase text-[#FFFFFF]">
+                    9456
+                </div>
             </div>
         </div>
 
@@ -149,7 +149,6 @@
         </div> -->
 
         <!-- Coins collect screen -->
-
         <div
             class="coins-collect-screen w-full h-full backdrop-blur-[11.4px] bg-[#0000007d] z-200 flex items-center justify-center">
             <div
@@ -241,34 +240,40 @@
             </div>
         </div>
 
+        <div
+            class="coins-ui-gameplay flex items-center justify-around absolute top-[6%] right-[2%] md:left-auto md:top-[2.5%] md:right-[2%] lg:right-[2%] xl:right-[2%] w-[133px] h-[43px] md:w-[199px] md:h-[63px] lg:w-[280px] lg:h-[90px] bg-[#1B162A] border border-white rounded-[2.86px] md:rounded-[6px] z-200">
+            <img src="/textures/Images/dhiram.png" alt="cart-btn" class="lg:w-[55px] lg:h-[58px] md:w-[39px] md:h-[41px] w-[26px] h-[27px]">
+            <div
+                class="coins-text-gameplay font-[Koulen] font-normal text-[27px] md:text-[40px] lg:text-[57px] text-center uppercase text-[#FFFFFF]">
+                9456
+            </div>
+        </div>
+
         <!-- Health Bar -->
         <div
-            class="energy-bar absolute top-[8%] md:top-[4%] left-[50%] translate-x-[-50%] w-[400px] h-[18px] md:w-[750px] md:h-[34px] bg-black border border-white rounded-[6px] flex items-center justify-center z-200">
+            class="energy-bar absolute top-[8%] md:top-[6%] left-[50%] translate-x-[-50%] w-[400px] h-[18px] md:w-[533px] md:h-[24px] lg:w-[750px] lg:h-[34px] bg-black border border-white rounded-[6px] flex items-center justify-center z-200">
             <div class="wrapper w-[98%] h-full relative flex items-center justify-center">
 
                 <!-- Blue layer (max capacity) -->
                 <div
                     class="current-max-mask absolute left-0 w-full h-[60%] overflow-hidden flex items-center justify-center">
-                    <div
-                        class="current-max absolute left-0 top-0 w-full h-full bg-[#418BF8] flex items-center justify-center">
-                        <span
-                            class="current-max-text translate-y-[0.5px] md:translate-y-px text-[#ffffff] font-[Koulen] font-normal text-[8.97px] md:text-[16.77px] uppercase">
-                            CURRENT MAXIMUM CAPACITY - 100
-                        </span>
-                    </div>
+                    <div class="current-max absolute left-0 top-0 w-full h-full bg-[#418BF8]"></div>
+                    <span
+                        class="current-max-text absolute text-[#ffffff] font-[Koulen] font-normal text-[8.97px] md:text-[11.77px] lg:text-[16.77px] uppercase translate-y-[0.5px] md:translate-y-px">
+                        CURRENT MAXIMUM CAPACITY - 100
+                    </span>
                 </div>
-
                 <!-- Green layer (current charge) -->
                 <div
                     class="current-charge absolute left-0 w-[27%] h-[60%] bg-[#CFFA52] flex items-center justify-center">
                     <span
-                        class="current-charge-text translate-y-[0.5px] md:translate-y-px text-[#3F3F3F] font-[Koulen] font-normal text-[8.97px] md:text-[16.77px] uppercase">
+                        class="current-charge-text translate-y-[0.5px] md:translate-y-px text-[#3F3F3F] font-[Koulen] font-normal text-[8.97px] md:text-[11.77px] lg:text-[16.77px] uppercase">
                         CURRENT CHARGE - 27
                     </span>
                 </div>
-
             </div>
         </div>
+    </div>
     </div>
     <canvas class="webgl"></canvas>
     <script type="module" src="./script.js"></script>

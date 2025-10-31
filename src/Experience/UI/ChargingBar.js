@@ -55,19 +55,16 @@ export default class ChargingBar {
     updateChargingBar() {
         if (!this.container) return
 
-        const currentMaxPercent = (this.currentMaxCharge / this.maxCharge) * 100
-        const currentChargePercent = (this.currentCharge / this.maxCharge) * 100
-
-        this.currentChargeLayer.style.width = `${currentChargePercent}%`
-        this.currentMaxMask.style.width = `${currentMaxPercent}%`
-        this.currentMaxLayer.style.left = `${currentChargePercent}%`
-        this.currentMaxLayer.style.width = `${currentMaxPercent - currentChargePercent}%`
+        this.currentChargeLayer.style.width = `${this.currentCharge}%`
+        this.currentMaxMask.style.width = `100%`
+        this.currentMaxLayer.style.left = `0%`
+        this.currentMaxLayer.style.width = `${this.currentMaxCharge}%`
 
         const chargeVal = Math.round(this.currentCharge)
         const maxVal = Math.round(this.currentMaxCharge)
         const diffVal = Math.round(this.currentMaxCharge - this.currentCharge)
 
-        if (chargeVal < 10) {
+        if (chargeVal < 2) {
             this.currentChargeText.textContent = ""
         } else if (chargeVal < 30) {
             this.currentChargeText.textContent = `${chargeVal}`
@@ -75,22 +72,18 @@ export default class ChargingBar {
             this.currentChargeText.textContent = `Current Charge - ${chargeVal}`
         }
 
-        if (diffVal < 10) {
+        if (diffVal < 2) {
             this.currentMaxText.textContent = ""
-        } else if (diffVal < 40) {
+        } else if (diffVal < 50) {
             this.currentMaxText.textContent = `${maxVal}`
         } else {
             this.currentMaxText.textContent = `Current Maximum Capacity - ${maxVal}`
         }
 
-        const diffWidthPercent = currentMaxPercent - currentChargePercent
-        let midPointPercent = currentChargePercent + diffWidthPercent / 2
-
-        midPointPercent -= 50
-
+        let midPointPercent = this.currentCharge + diffVal / 2
         this.currentMaxText.style.position = "absolute"
         this.currentMaxText.style.left = `${midPointPercent}%`
-        // this.currentMaxText.style.transform = "translateX(50%)"
+        this.currentMaxText.style.transform = "translateX(-50%)"
     }
 
 

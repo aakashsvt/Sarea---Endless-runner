@@ -10,7 +10,6 @@ export default class StartScreen {
         this.cartButton = null;
         this.coinsUI = null;
         this.getUIElements();
-
         this.registerEvents();
     }
 
@@ -20,7 +19,6 @@ export default class StartScreen {
         this.cartButton = this.startScreen.querySelector(".cart-btn-start");
         this.coinsUI = this.startScreen.querySelector(".coins-ui-start");
     }
-
 
     show() {
         if (this.startScreen)
@@ -45,7 +43,7 @@ export default class StartScreen {
             this.startButton.addEventListener("click", () => {
                 this.hide();
                 this.eventEmitter.trigger('gameStart')
-                this.onGameStart()
+                // this.onGameStart()
             });
         }
     }

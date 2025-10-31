@@ -27,8 +27,8 @@ export default class UIManager {
         this.coinCounterUI = new CoinCounterUI()
         this.startCountdown = new StartCountdown()
         this.loadingScreen = new LoadingScreen()
-        this.startScreen = new StartScreen()
-        this.coinsCollectScreen = new CoinsCollectScreen()
+        // this.startScreen = new StartScreen()
+        // this.coinsCollectScreen = new CoinsCollectScreen()
     }
 
     update() {
