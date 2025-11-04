@@ -56,11 +56,9 @@ body {
 }
 
 /* .loading-screen, */
-/* .energy-bar */
-#boostTimerContainer,
+.energy-bar,
 .start-screen,
-.coins-collect-screen
-{
+.coins-collect-screen .pause-screen {
     display: none;
 }
 
@@ -75,44 +73,57 @@ body {
 }
 
 button {
-    cursor: pointer;
+    cursor: pointer !important;
 }
 
 @media (max-width: 392px) {
-
     .confirm-screen-content,
-    .coins-collect-screen-content, .energy-bar{
+    .coins-collect-screen-content,
+    .energy-bar {
         width: 325px;
+    }
+
+    .energy-bar {
+        height: 22px;
     }
 }
 
-.segment {
-  transition: opacity 0.2s linear;
-} 
+@media (min-width: 1024px) and (max-width: 1500px) {
+    /* coins UI */
+    .coins-ui-gameplay {
+        width: 199px;
+        height: 63px;
+    }
 
-#coinCounterContainer {
-    position: absolute;
-    top: 3%;
-    right: 2%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.6);
-    border-radius: 8px;
-    font-family: sans-serif;
-    padding: clamp(4px, 0.4vw, 10px) clamp(8px, 1.2vw, 12px);
-}
+    .coins-ui-gameplay img {
+        width: 39px;
+        height: 41px;
+    }
 
-.coin-count {
-    font-size: clamp(20px, 3.5vw, 30px);
-    font-weight: 700;
-    color: white;
-    margin-right: 6px;
-}
+    .coins-text-gameplay {
+        font-size: 40px;
+    }
 
-.coin-icon {
-    width: clamp(20px, 3.7vw, 29px);
-    object-fit: contain;
+    .pause-btn-gameplay {
+        width: 63px;
+        height: 63px;
+    }
+
+    .pause-btn-gameplay img {
+        width: 27px;
+        height: 36px;
+    }
+
+    /* health bar */
+    .energy-bar {
+        width: 533px;
+        height: 24px;
+    }
+
+    .energy-bar .current-max-text,
+    .energy-bar .current-charge-text {
+        font-size: 11.77px;
+    }
 }
 
 #startCountdownContainer {
@@ -135,4 +146,3 @@ button {
     opacity: 0;
     transform: scale(0.5);
 }
-

@@ -40,7 +40,7 @@ export default class SlowCharger {
             chargeAmount: this.batteryRecoveryAmount,
             maxChargeReduction: 0
         }])
-        this.playAudio()
+        // this.playAudio()
         this.model.visible = false
         this.bubble.visible = false
         this.active = false

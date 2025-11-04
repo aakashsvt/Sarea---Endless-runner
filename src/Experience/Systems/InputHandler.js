@@ -44,7 +44,6 @@ export default class InputHandler {
                 
             } else {
                 this.eventEmitter.trigger("left")
-                
             }
         }
     }

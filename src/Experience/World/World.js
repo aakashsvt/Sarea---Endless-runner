@@ -20,7 +20,7 @@ export default class World {
         this.isGameOver = false
 
         this.eventEmitter.on('gameStart', () => {
-            // Before starting a new game, clear the previous one
+            this.experience.isPaused = false
             this.clearWorld()
             this.initWorld()
         })

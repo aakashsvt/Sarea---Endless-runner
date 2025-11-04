@@ -46,8 +46,8 @@ export default class SoftwareBoost {
     }
 
     onCollision() {
-        this.experience.eventEmitter.trigger('softwareBoostPickup', [])
-        this.playAudio()
+        this.experience.eventEmitter.trigger('softwareBoostPickup')
+        // this.playAudio()
         this.model.visible = false
         this.bubble.visible = false
         this.active = false

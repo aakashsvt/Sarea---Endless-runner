@@ -39,7 +39,7 @@ export default class Coin {
     onCollision() {
         Coin.coinsCount++
         this.eventEmitter.trigger('coinCollected')
-        this.playAudio()
+        // this.playAudio()
         this.model.visible = false
         this.active = false
     }

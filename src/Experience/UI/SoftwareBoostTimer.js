@@ -11,16 +11,17 @@ export default class SoftwareBoostTimer {
         this.elapsed = 0
         this.running = false
 
-        this.container = document.getElementById("boostTimerContainer")
+        this.container = document.querySelector(".boostTimerContainer")
         this.segments = this.container.querySelectorAll(".segment")
 
         this.hide()
-
+        
         this.eventEmitter.on("softwareBoostPickup", () => {
             this.start()
         })
-
+        
         this.eventEmitter.on("gameOver", () => {
+            this.hide()
             this.running = false
         })
     }
@@ -29,12 +30,10 @@ export default class SoftwareBoostTimer {
         this.elapsed = 0
         this.running = true
         this.show()
-        this.update()
     }
 
     update() {
         if (!this.running) return
-
         this.elapsed += this.time.delta / 1000
         const t = Math.min(this.elapsed / this.duration, 1)
         const segmentsToShow = Math.ceil((1 - t) * this.segments.length)

@@ -47,7 +47,6 @@ export default class LoadingScreen {
             setTimeout(() => {
                 this.hide();
                 this.eventEmitter.trigger("loadingCompleted")
-                this.eventEmitter.trigger("gameStart")
                 // this.onLoadingComplete()
             }, 1000);
         }

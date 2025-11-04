@@ -1,14 +1,14 @@
 import Experience from "../Experience";
 
 export default class CoinsCollectScreen {
-    constructor() {
+    constructor(coinCounterUI) {
         this.experience = new Experience();
         this.eventEmitter = this.experience.eventEmitter;
-
+        this.coinCounterUI = coinCounterUI
         this.coinsScreen = document.querySelector(".coins-collect-screen");
-
         this.homeButton = null;
         this.playAgainButton = null;
+        this.pauseButton = null;
         this.coinsText = null;
 
         this.getUIElements();
@@ -20,11 +20,11 @@ export default class CoinsCollectScreen {
 
         this.homeButton = this.coinsScreen.querySelector(".home-btn-coins");
         this.playAgainButton = this.coinsScreen.querySelector(".play-again-btn-coins");
+        this.pauseButton = document.querySelector('.pause-btn-gameplay')
         this.coinsText = this.coinsScreen.querySelector(".coin-middle-lower-coin-text");
     }
 
     show() {
-        console.log('CoinsCollectScreen show', this.coinsScreen);
         if (this.coinsScreen){
             this.coinsScreen.style.display = "flex";
         }
@@ -42,11 +42,10 @@ export default class CoinsCollectScreen {
 
     registerEvents() {
         this.eventEmitter.on("gameOver", () => {
-            console.log('gameover from coins screen', this.eventEmitter);
-            // this.setCoins(coinsCollected);
+            this.setCoins(this.coinCounterUI.coins);
             setTimeout(() => {
                 this.show();
-            }, 1000);
+            }, 500);
         });
 
         if (this.homeButton) {

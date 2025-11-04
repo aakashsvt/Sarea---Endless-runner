@@ -43,7 +43,7 @@ export default class FastCharger {
             chargeAmount: this.batteryRecoveryAmount,
             maxChargeReduction: this.batteryDepletionValue
         }])
-        this.playAudio()
+        // this.playAudio()
         this.model.visible = false
         this.bubble.visible = false
         this.active = false

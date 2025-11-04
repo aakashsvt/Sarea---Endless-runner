@@ -3,6 +3,7 @@ import ChargingBar from "./ChargingBar.js"
 import CoinsCollectScreen from "./CoinsCollectScreen.js"
 import CoinCounterUI from "./CoinsCounterUI.js"
 import LoadingScreen from "./LoadingScreen.js"
+import PauseScreen from "./PauseScreen.js"
 import SoftwareBoostTimer from "./SoftwareBoostTimer.js"
 import StartCountdown from "./StartCountDown.js"
 import StartScreen from "./StartScreen.js"
@@ -27,8 +28,9 @@ export default class UIManager {
         this.coinCounterUI = new CoinCounterUI()
         this.startCountdown = new StartCountdown()
         this.loadingScreen = new LoadingScreen()
-        // this.startScreen = new StartScreen()
-        // this.coinsCollectScreen = new CoinsCollectScreen()
+        this.startScreen = new StartScreen()
+        this.coinsCollectScreen = new CoinsCollectScreen(this.coinCounterUI)
+        this.pauseScreen = new PauseScreen()
     }
 
     update() {

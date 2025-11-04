@@ -7,12 +7,24 @@ export default class CoinCounterUI {
         this.coins = 0
         this.getElements()
         this.registerEvents()
+        this.hide()
         this.updateUI()
     }
-    
+
     registerEvents() {
         this.eventEmitter.on("coinCollected", () => {
             this.increment()
+        })
+        this.eventEmitter.on("gameStart", () => {
+            this.coins = 0
+            this.text.textContent = this.coins
+            this.show()
+        })
+        this.eventEmitter.on("gameOver", () => {
+            this.hide()
+        })
+        this.eventEmitter.on("goHome", () => {
+            this.hide()
         })
     }
 
@@ -29,5 +41,15 @@ export default class CoinCounterUI {
 
     updateUI() {
         this.text.textContent = this.coins
+    }
+
+    show() {
+        if (this.container)
+            this.container.style.display = 'flex'
+    }
+
+    hide() {
+        if (this.container)
+            this.container.style.display = 'none'
     }
 }

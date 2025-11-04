@@ -2,7 +2,6 @@ import * as THREE from 'three'
 import gsap from 'gsap'
 import Experience from '../Experience.js'
 import GameConfig from '../../../static/Configs/GameConfig.js'
-import ChargingBar from '../UI/ChargingBar.js'
 import UIManager from '../UI/UIManager.js'
 
 export default class Car {
@@ -104,7 +103,6 @@ export default class Car {
         this.chargingBar.updateCharge(this.charge)
         if (this.charge <= 0 && !this.isDead) {
             this.eventEmitter.trigger('gameOver')
-            console.log('Car is dead');
         }
     }
 
@@ -129,7 +127,6 @@ export default class Car {
         if (this.laneIndex > 0) {
             this.laneIndex--
             this.updatePosition()
-            
         }
     }
 

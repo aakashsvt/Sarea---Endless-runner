@@ -74,7 +74,7 @@ export default class ChargingBar {
 
         if (diffVal < 2) {
             this.currentMaxText.textContent = ""
-        } else if (diffVal < 50) {
+        } else if (diffVal < 70) {
             this.currentMaxText.textContent = `${maxVal}`
         } else {
             this.currentMaxText.textContent = `Current Maximum Capacity - ${maxVal}`
