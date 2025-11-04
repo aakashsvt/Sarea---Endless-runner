@@ -62,4 +62,39 @@ export default [
         type: 'gltfModel',
         path: 'models/Collectables/coin.glb'
     },
+    {
+        name: 'bgMusic',
+        type: 'audio',
+        path: 'sounds/bg-music.mp3'
+    },
+    {
+        name: 'coinCollectAudio',
+        type: 'audio',
+        path: 'sounds/coin.mp3'
+    },
+    {
+        name: 'slowChargerAudio',
+        type: 'audio',
+        path: 'sounds/slow-charger.mp3'
+    },
+    {
+        name: 'fastChargerAudio',
+        type: 'audio',
+        path: 'sounds/fast-charger.mp3'
+    },
+    {
+        name: 'softwareBoostAudio',
+        type: 'audio',
+        path: 'sounds/software-boost.mp3'
+    },
+    {
+        name: 'obstacleAudio',
+        type: 'audio',
+        path: 'sounds/obstacle.mp3'
+    },
+    {
+        name: 'obstacleAudio',
+        type: 'audio',
+        path: 'sounds/obstacle.mp3'
+    },
 ]

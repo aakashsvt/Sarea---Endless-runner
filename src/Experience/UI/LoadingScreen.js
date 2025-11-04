@@ -5,7 +5,7 @@ export default class LoadingScreen {
         this.experience = new Experience()
         this.eventEmitter = this.experience.eventEmitter
         this.audioManager = this.experience.audioManager
-        
+        this.resources = this.experience.resources
         this.loadingScreen = document.querySelector(".loading-screen")
         this.progressArc = null
         this.loadingText = null
@@ -47,7 +47,7 @@ export default class LoadingScreen {
             setTimeout(() => {
                 this.hide();
                 this.eventEmitter.trigger("loadingCompleted")
-                // this.onLoadingComplete()
+                this.onLoadingComplete()
             }, 1000);
         }
     }
@@ -62,12 +62,12 @@ export default class LoadingScreen {
             this.percentageText.textContent = `${Math.floor(percentage)}%`;
     }
 
-    async onLoadingComplete() {
-        await this.audioManager.create('bgMusic', {
-            url: '/sounds/bg-music.mp3',
+    onLoadingComplete() {
+        this.audioManager.create('bgMusic', {
+            buffer: this.resources.items['bgMusic'],
             type: 'global',
             loop: true,
-            volume: 0.1,
+            volume: 0.3,
         })
         this.audioManager.play('bgMusic')
     }

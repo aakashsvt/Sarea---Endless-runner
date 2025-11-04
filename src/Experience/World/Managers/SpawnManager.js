@@ -14,7 +14,7 @@ export default class SpawnManager {
 
         const { laneData, spawnValues } = GameConfig;
         this.laneCount = laneData.laneCount;
-        this.laneWidth = laneData.laneWidth;
+        this.laneWidth = laneData.laneWidth; 
 
         this.minSpacing = spawnValues.minSpacing;
         this.maxSpacing = spawnValues.maxSpacing;

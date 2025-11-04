@@ -39,18 +39,18 @@ export default class Coin {
     onCollision() {
         Coin.coinsCount++
         this.eventEmitter.trigger('coinCollected')
-        // this.playAudio()
+        this.playAudio()
         this.model.visible = false
         this.active = false
     }
 
-    async playAudio() {
-        await this.audioManager.create('chargerCollect', {
-            url: '/sounds/game-start.mp3',
+    playAudio() {
+        this.audioManager.create('coinCollectAudio', {
+            buffer: this.resources.items['coinCollectAudio'],
             type: 'global',
             loop: false,
             volume: 0.5,
         })
-        this.audioManager.play('chargerCollect')
+        this.audioManager.play('coinCollectAudio')
     }
 }

@@ -43,7 +43,7 @@ export default class FastCharger {
             chargeAmount: this.batteryRecoveryAmount,
             maxChargeReduction: this.batteryDepletionValue
         }])
-        // this.playAudio()
+        this.playAudio()
         this.model.visible = false
         this.bubble.visible = false
         this.active = false
@@ -55,13 +55,13 @@ export default class FastCharger {
         }
     }
 
-    async playAudio() {
-        await this.audioManager.create('chargerCollect', {
-            url: '/sounds/game-start.mp3',
+    playAudio() {
+        this.audioManager.create('fastChargerAudio', {
+            buffer: this.resources.items['fastChargerAudio'],
             type: 'global',
             loop: false,
-            volume: 0.5,
+            volume: 0.2,
         })
-        this.audioManager.play('chargerCollect')
+        this.audioManager.play('fastChargerAudio')
     }
 }

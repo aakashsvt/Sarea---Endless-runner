@@ -8,10 +8,9 @@ export default class AudioManager {
         this.listener = new THREE.AudioListener()
         this.camera.add(this.listener)
 
-        this.loader = new THREE.AudioLoader()
         this.sounds = new Map()
-        this.bufferCache = new Map()
 
+        // Create master gain for global volume/mute control
         this.masterGain = this.listener.context.createGain()
         this.masterGain.connect(this.listener.context.destination)
 
@@ -21,11 +20,11 @@ export default class AudioManager {
         this.maxPositional = 64
         this.currentPositionalCount = 0
 
-        // resume on first user gesture (mobile autoplay policy)
+        // Resume audio on first user interaction (mobile autoplay policy)
         window.addEventListener('pointerdown', () => this.resumeAudioContext(), { once: true })
     }
 
-    /** Resume audio context (mobile support) */
+    /** Resume audio context (mobile + browser autoplay policy) */
     resumeAudioContext() {
         const ctx = this.listener.context
         if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
@@ -33,34 +32,26 @@ export default class AudioManager {
         }
     }
 
-    /** Preload and cache an AudioBuffer */
-    async loadBuffer(url) {
-        if (this.bufferCache.has(url)) return this.bufferCache.get(url)
-        const buffer = await new Promise((resolve, reject) => {
-            this.loader.load(url, resolve, undefined, reject)
-        })
-        this.bufferCache.set(url, buffer)
-        return buffer
-    }
-
     /**
-     * Create a sound entry
+     * Create a sound entry from a preloaded AudioBuffer
      * @param {string} id unique id
      * @param {object} options
-     *   - url: path to audio file
+     *   - buffer: AudioBuffer (from Resources)
      *   - type: 'global' | 'positional'
      *   - volume, loop, refDistance, rolloffFactor
      */
-    async create(id, options = {}) {
-        if (!options.url) throw new Error('AudioManager.create: missing url')
+    create(id, options = {}) {
+        const { buffer, type = 'global', volume = 1, loop = false } = options
 
-        const type = options.type || 'global'
-        const buffer = await this.loadBuffer(options.url)
+        if (!buffer) {
+            console.warn(`AudioManager.create: Missing AudioBuffer for '${id}'`)
+            return null
+        }
 
         let audio
         if (type === 'positional') {
             if (this.currentPositionalCount >= this.maxPositional) {
-                console.warn('AudioManager: positional limit reached, fallback to global for', id)
+                console.warn(`AudioManager: positional limit reached, fallback to global for '${id}'`)
                 audio = new THREE.Audio(this.listener)
             } else {
                 audio = new THREE.PositionalAudio(this.listener)
@@ -73,11 +64,13 @@ export default class AudioManager {
         }
 
         audio.setBuffer(buffer)
-        audio.setLoop(!!options.loop)
-        audio.setVolume(options.volume ?? 1)
+        audio.setLoop(loop)
+        audio.setVolume(volume)
+        audio.gain.disconnect() // disconnect default destination
+        audio.gain.connect(this.masterGain) // route through master gain
 
         this.sounds.set(id, { audio, options })
-        return id
+        return audio
     }
 
     /** Attach positional audio to a 3D object */
@@ -95,29 +88,29 @@ export default class AudioManager {
         const entry = this.sounds.get(id)
         if (!entry) return
         const { audio } = entry
-
         if (typeof opts.volume === 'number') audio.setVolume(opts.volume)
         if (typeof opts.loop === 'boolean') audio.setLoop(opts.loop)
+
         try {
-            audio.play()
+            if (!audio.isPlaying) audio.play()
         } catch (err) {
-            console.warn('AudioManager.play error:', err)
+            console.warn(`AudioManager.play error for '${id}':`, err)
         }
     }
 
-    /** Stop one sound */
+    /** Stop a specific sound */
     stop(id) {
         const entry = this.sounds.get(id)
         if (!entry) return
         try {
             entry.audio.stop()
-        } catch { }
+        } catch { /* ignore */ }
     }
 
     /** Stop all sounds */
     stopAll() {
         for (const [id, entry] of this.sounds) {
-            try { entry.audio.stop() } catch { }
+            try { entry.audio.stop() } catch { /* ignore */ }
         }
     }
 
@@ -127,13 +120,13 @@ export default class AudioManager {
         this.masterGain.gain.value = this.masterVolume * (this.muted ? 0 : 1)
     }
 
-    /** Mute/unmute everything */
+    /** Mute/unmute all audio */
     setMuted(flag) {
         this.muted = !!flag
         this.masterGain.gain.value = this.muted ? 0 : this.masterVolume
     }
 
-    /** Fade a sound in/out */
+    /** Smooth fade a sound in/out */
     fade(id, { from = null, to = 0, duration = 1, onComplete = null } = {}) {
         const entry = this.sounds.get(id)
         if (!entry) return
@@ -152,11 +145,11 @@ export default class AudioManager {
         requestAnimationFrame(step)
     }
 
-    /** Dispose of a sound completely */
+    /** Completely remove a sound */
     dispose(id) {
         const entry = this.sounds.get(id)
         if (!entry) return
-        try { entry.audio.stop() } catch { }
+        try { entry.audio.stop() } catch { /* ignore */ }
         if (entry.audio.isPositionalAudio) this.currentPositionalCount--
         this.sounds.delete(id)
     }

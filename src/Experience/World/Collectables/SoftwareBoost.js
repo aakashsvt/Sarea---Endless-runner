@@ -47,19 +47,19 @@ export default class SoftwareBoost {
 
     onCollision() {
         this.experience.eventEmitter.trigger('softwareBoostPickup')
-        // this.playAudio()
+        this.playAudio()
         this.model.visible = false
         this.bubble.visible = false
         this.active = false
     }
 
-    async playAudio() {
-        await this.audioManager.create('chargerCollect', {
-            url: '/sounds/game-start.mp3',
+    playAudio() {
+        this.audioManager.create('softwareBoostAudio', {
+            buffer: this.resources.items['softwareBoostAudio'],
             type: 'global',
             loop: false,
             volume: 0.5,
         })
-        this.audioManager.play('chargerCollect')
+        this.audioManager.play('softwareBoostAudio')
     }
 }

@@ -21,6 +21,7 @@ export default class Resources {
             fbxLoader: new FBXLoader(),
             textureLoader: new THREE.TextureLoader(),
             cubeTextureLoader: new THREE.CubeTextureLoader(),
+            audioLoader: new THREE.AudioLoader(),
         }
     }
 
@@ -41,6 +42,10 @@ export default class Resources {
 
                 case 'cubeTexture':
                     this.loaders.cubeTextureLoader.load(source.path, (file) => this.sourceLoaded(source, file))
+                    break
+
+                case 'audio':   
+                    this.loaders.audioLoader.load(source.path, (buffer) => this.sourceLoaded(source, buffer))
                     break
             }
         }

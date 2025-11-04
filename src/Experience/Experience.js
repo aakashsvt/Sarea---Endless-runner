@@ -36,7 +36,7 @@ export default class Experience {
         this.scene = new THREE.Scene()
         this.resources = new Resources(sources, this.eventEmitter)
         this.camera = new Camera()
-        // this.audioManager = new AudioManager()
+        this.audioManager = new AudioManager()
         this.uiManager = new UIManager()
         this.inputHandler = new InputHandler()
         this.renderer = new Renderer()

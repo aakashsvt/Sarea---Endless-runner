@@ -6,6 +6,8 @@ export default class Obstacle {
     constructor(model, type) {
         this.experience = new Experience()
         this.eventEmitter = this.experience.eventEmitter
+        this.resources = this.experience.resources
+        this.audioManager = this.experience.audioManager
         this.model = model
         this.boundingBox = new THREE.Box3().setFromObject(this.model)
         this.type = type
@@ -29,7 +31,18 @@ export default class Obstacle {
         this.experience.eventEmitter.trigger('obstacleCollision', [{
             damage: this.damage
         }])
+        this.playAudio()
         this.dispose()
+    }
+
+    playAudio() {
+        this.audioManager.create('obstacleAudio', {
+            buffer: this.resources.items['obstacleAudio'],
+            type: 'global',
+            loop: false,
+            volume: 1,
+        })
+        this.audioManager.play('obstacleAudio') 
     }
 
     dispose() {
