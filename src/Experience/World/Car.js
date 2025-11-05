@@ -160,7 +160,6 @@ export default class Car {
         this.eventEmitter.off('right')
         this.eventEmitter.off('chargePickup')
         this.eventEmitter.off('obstacleCollision')
-        this.eventEmitter.off('softwareBoostPickup')
         this.isDead = true
     }
 

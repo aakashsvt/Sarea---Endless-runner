@@ -73,6 +73,7 @@ export default class StartCountdown {
     }
 
     hide() {
+        this.container.style.display = "none"
         this.container.style.zIndex = "0"
     }
 }

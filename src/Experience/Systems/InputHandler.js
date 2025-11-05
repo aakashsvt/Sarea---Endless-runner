@@ -6,9 +6,9 @@ export default class InputHandler {
         this.eventEmitter = this.experience.eventEmitter
         this.touchStartX = 0
         this.touchEndX = 0
-        this.threshold = 30
+        this.threshold = 100
         this.init()
-    }
+    }   
 
     init() {
         // Keyboard
@@ -38,10 +38,10 @@ export default class InputHandler {
 
     handleSwipe() {
         const diffX = this.touchEndX - this.touchStartX
+        
         if (Math.abs(diffX) > this.threshold) {
             if (diffX > 0) {
                 this.eventEmitter.trigger("right")
-                
             } else {
                 this.eventEmitter.trigger("left")
             }

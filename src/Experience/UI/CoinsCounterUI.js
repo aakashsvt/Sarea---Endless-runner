@@ -16,12 +16,10 @@ export default class CoinCounterUI {
             this.increment()
         })
         this.eventEmitter.on("gameStart", () => {
-            this.coins = 0
-            this.text.textContent = this.coins
-            this.show()
+            this.onStart()
         })
         this.eventEmitter.on("gameOver", () => {
-            this.hide()
+            this.onGameOver()
         })
         this.eventEmitter.on("goHome", () => {
             this.hide()
@@ -32,6 +30,17 @@ export default class CoinCounterUI {
         this.container = document.querySelector(".coins-ui-gameplay")
         this.text = document.querySelector(".coins-text-gameplay")
         this.text.textContent = this.coins
+    }
+
+    onStart() {
+        this.coins = 0
+        this.text.textContent = this.coins
+        this.show()
+    }
+
+    onGameOver() {
+        this.hide()
+        this.eventEmitter.trigger("updateTotalCoins", [this.coins])
     }
 
     increment() {
